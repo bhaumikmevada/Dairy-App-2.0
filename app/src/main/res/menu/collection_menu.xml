@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:id="@+id/menuCollectionAdjustment"
+        android:title="@string/collection_adjustment" />
+
+    <item android:id="@+id/menuImportFarmer"
+        android:title="@string/import_farmer" />
+
+    <item android:id="@+id/menuCollectionPrint"
+        android:title="@string/print" />
+
+    <item android:id="@+id/menuUpdateCollectionRate"
+        android:title="@string/update_collection_rate" />
+
+    <item android:id="@+id/menuShortByFarmerCode"
+        android:title="@string/short_by_farmer_code" />
+
+    <item android:id="@+id/menuShortByTime"
+        android:title="@string/short_by_time" />
+
+    <item android:id="@+id/menuCollectionSettings"
+        android:title="@string/collection_settings" />
+
+    <item android:id="@+id/menuDailyCollectionSheet"
+        android:title="@string/daily_collection_sheet" />
+
+</menu>

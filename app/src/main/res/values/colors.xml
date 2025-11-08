@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#208d21</color>
+    <color name="lightGreenBg">#0D00FF00</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="warningColor">#D67A4E</color>
+    <color name="statusBarColor">#65b065</color>
+    <color name="textColor">#0F1828</color>
+    <color name="colorADB5BD">#ADB5BD</color>
+    <color name="colorEDEDED">#EDEDED</color>
+    <color name="colorRed">#FF0000</color>
+    <color name="orangeColor">#FF671F</color>
+    <color name="color7E7E7E">#7e7e7e</color>
+    <color name="color9d9d9f">#9d9d9f</color>
+    <color name="ColorGrayCc">#CCCCCC</color>
+    <color name="ColorE0DFDF">#E0DFDF</color>
+</resources>

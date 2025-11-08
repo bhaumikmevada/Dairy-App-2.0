@@ -1,0 +1,59 @@
+package com.app.saraldairy.ui.adapters
+
+import android.content.Context
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.app.saraldairy.databinding.LayoutRadioRecyclerBinding
+import com.app.saraldairy.models.GetAllDropDownSettingsModel
+import com.app.saraldairy.ui.adapters.listeners.RadioListeners
+
+class CollectionInputSettingsAdapter(val context: Context, val list: ArrayList<GetAllDropDownSettingsModel.Data.CollectionInput>,
+    val listeners: RadioListeners
+)
+    : RecyclerView.Adapter<CollectionInputSettingsAdapter.CollectionInputSettingHolder>() {
+
+        var selectedIndex : Int = -1
+
+    inner class CollectionInputSettingHolder(itemView: View) : RecyclerView.ViewHolder(itemView){
+        val binding : LayoutRadioRecyclerBinding = LayoutRadioRecyclerBinding.bind(itemView)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CollectionInputSettingHolder {
+        val binding = LayoutRadioRecyclerBinding.inflate(LayoutInflater.from(parent.context),parent,false)
+        return CollectionInputSettingHolder(binding.root)
+    }
+
+    override fun getItemCount(): Int {
+        return list.size
+    }
+
+    override fun onBindViewHolder(holder: CollectionInputSettingHolder, position: Int) {
+
+        holder.binding.tvName.text = list[position].CollectionInputType
+
+        holder.binding.radioSelect.isChecked = list[position].isSelected
+
+        holder.binding.radioSelect.setOnClickListener {
+            updateSelection(position)
+
+        }
+        holder.itemView.setOnClickListener {
+            updateSelection(position)
+        }
+
+    }
+
+    private fun updateSelection(position: Int){
+
+        list.forEach {
+            it.isSelected = false
+        }
+
+        list[position].isSelected = !list[position].isSelected
+        listeners.onRadioSelect(position)
+        notifyDataSetChanged()
+    }
+
+}

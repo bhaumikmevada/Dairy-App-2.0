@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:id="@+id/menuReceiptPrint"
+        android:title="@string/receipt_printer" />
+
+    <item android:id="@+id/menuMilkAnalyzer"
+        android:title="@string/milk_analyzer" />
+
+    <item android:id="@+id/menuWeighingScale"
+        android:title="@string/weighing_scale" />
+
+    <item android:id="@+id/menuRemoteDisplay"
+        android:title="@string/remote_display" />
+
+</menu>

@@ -1,0 +1,625 @@
+<resources>
+    <string name="app_name">Saral Dairy</string>
+
+    <string name="font_bold">fonts/Poppins-Bold.ttf</string>
+    <string name="font_regular">fonts/Poppins-Regular.ttf</string>
+    <string name="font_medium">fonts/Poppins-Medium.ttf</string>
+    <string name="font_SemiBold">fonts/Poppins-SemiBold.ttf</string>
+
+    <string name="no_internet">No Internet Connected</string>
+    <string name="login">Login</string>
+    <string name="mobile_number">Mobile Number</string>
+    <string name="password">Password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="forgot_password_title">Forgot password</string>
+    <string name="otp_title">Verify OTP</string>
+    <string name="submit">Submit</string>
+    <string name="register">Register</string>
+    <string name="firstname">FirstName</string>
+    <string name="lastname">LastName</string>
+    <string name="dob">Date of Birth</string>
+    <string name="select_dob">Select Date of Birth</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="don_t_have_an_account">Don\'t have an account? Register</string>
+    <string name="already_have_an_account">Already have an account?</string>
+    <string name="next">Next</string>
+    <string name="resend_otp">Resend OTP</string>
+    <string name="old_password">Old Password</string>
+    <string name="new_password">New Password</string>
+    <string name="confirm_new_password">Confirm New Password</string>
+    <string name="reset_password">Reset Password</string>
+    <string name="setting">Settings</string>
+    <string name="dairy_center_info">Dairy Center Details</string>
+    <string name="update_profile">Update Profile</string>
+
+    <!--    Dashboard Strings-->
+    <string name="collection">Collection</string>
+    <string name="farmer">Farmer</string>
+    <string name="farmers">Farmers</string>
+    <string name="food">Food</string>
+    <string name="advance">Advance</string>
+    <string name="invoice">Invoice</string>
+    <string name="milk_sale">Milk Sale</string>
+    <string name="daily_expense">Daily Expense</string>
+    <string name="rate_chart">Rate Chart</string>
+    <string name="report">Report</string>
+    <string name="notice_board"> Notice Board</string>
+    <string name="subscription_warning">Subscription ‘7 Days Trial’ is expiring in 7 days</string>
+    <string name="pay_now">Pay now</string>
+    <string name="list_farmer">List of Farmers</string>
+    <string name="milk_shift">Milk Shift</string>
+    <string name="short_by">Short By</string>
+    <string name="order_by">Order By</string>
+
+    <!--    Settings String-->
+    <string name="change_password">Change Password</string>
+    <string name="center_info">Center Information</string>
+    <string name="app_lock">App Lock</string>
+    <string name="sms_application">SMS Application</string>
+    <string name="phone_msg_app">Phone Message app</string>
+    <string name="printer">Printer [Select Printer]</string>
+    <string name="language">App Language</string>
+    <string name="logout">Log-Out</string>
+    <string name="delete_user_rights">Delete User Rights</string>
+    <string name="about_us">About Us</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_condition">Terms &amp; Conditions</string>
+    <string name="refund_policy">Refund &amp; Cancellation Policy</string>
+    <string name="shipping_policy">Shipping Policy &amp; Return Policy</string>
+    <string name="off">Off</string>
+
+
+    <string name="dairy_name">Dairy Name</string>
+    <string name="select_state">Select State</string>
+    <string name="select_district">Select District</string>
+    <string name="select_weighing_scale">Select Weighing Scale</string>
+    <string name="select_taluka">Select Tehsil</string>
+    <string name="select_village">Select Village</string>
+    <string name="select_collection_type">Select Collection Type</string>
+    <string name="select_milk_type">Select Milk Type</string>
+    <string name="select_collection_shift">Select Collection Shift</string>
+    <string name="select_payment_period">Select Payment Period</string>
+    <string name="collection_type">Collection Type</string>
+    <string name="milk_type">Milk Type</string>
+    <string name="collection_shift">Collection Shift</string>
+    <string name="payment_period">Payment Period</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="select_gender">Select Gender</string>
+    <string name="pincode">Pincode</string>
+    <string name="agree_terms_condition_txt">Terms and Conditions</string>
+    <string name="agreed_terms">I have read and agreed to the Terms and Conditions and Privacy Policy</string>
+    <string name="update">Update</string>
+    <string name="reset">Reset</string>
+    <string name="select_printer">Select Printer</string>
+    <string name="printer_dot_matrix">Dot matrix</string>
+    <string name="printer_laser">Laser/Inject</string>
+    <string name="printer_thermal">Thermal Printer</string>
+    <string name="select_sms_app">Select SMS App</string>
+    <string name="md_sms_app">MDSmsHelper App</string>
+    <string name="farmer_add">Add Farmer Information</string>
+    <string name="farmer_update">Update Farmer Information</string>
+    <string name="farmer_code">Farmer Code</string>
+    <string name="save">Save</string>
+    <string name="details">View Detail</string>
+    <string name="search_here">Search here</string>
+    <string name="collection_center_list">Collection Center Lists</string>
+    <string name="unique_id">Unique Id</string>
+    <string name="center_code">Code</string>
+    <string name="name_mother_tongue">Name (mother tongue)</string>
+    <string name="name_english">Name (English)</string>
+    <string name="center_address">Address</string>
+    <string name="center_mother_tongue_address">Address (mother tongue)</string>
+    <string name="subscription">Subscription</string>
+    <string name="subscription_expired">Subscription Expired</string>
+    <string name="subscription_expired_msg">Your subscription has been expired on</string>
+    <string name="history">History</string>
+    <string name="period">Period</string>
+    <string name="status">Status</string>
+    <string name="deduction_type">Deduction Type</string>
+    <string name="add_deduction">Add Deduction</string>
+    <string name="advance_deduction">Advance</string>
+    <string name="click_to_select">Click To Select</string>
+    <string name="select_effective_date">Select Effective Date</string>
+    <string name="billing_info">Billing Info</string>
+    <string name="edit_details">Edit Details</string>
+    <string name="name">Name</string>
+    <string name="billing_address">Address</string>
+    <string name="billing_mobile">Mobile</string>
+    <string name="billing_email">Email</string>
+    <string name="billing_gstin">GSTIN</string>
+    <string name="extra_payment">Extra Payment</string>
+    <string name="add_payment">Add Payment</string>
+    <string name="collection_settings">Collection Settings</string>
+    <string name="collection_input">Collection Input</string>
+    <string name="show_previous_collection">Show Previous Collection</string>
+    <string name="offline_collection">Offline Collection</string>
+    <string name="collection_print_setting">Collection Print Setting</string>
+    <string name="evening_shift_time">Evening Shift Time</string>
+    <string name="morning_shift_time">Morning Shift Time</string>
+    <string name="not_available">Not Available</string>
+    <string name="sms_settings">SMS Settings</string>
+    <string name="sms_type">SMS Type</string>
+    <string name="send_sms">Send SMS</string>
+    <string name="farmer_sms_link_in_app">Farmer SMS Link in App</string>
+    <string name="total_in_collection_sms">Total in Collection SMS</string>
+    <string name="center_name_sms">Center Name SMS</string>
+    <string name="invoice_settings">Invoice Settings</string>
+    <string name="payment_register_print_setting">Payment Register Print Setting</string>
+    <string name="invoice_print_setting">Invoice Print Setting</string>
+    <string name="rate_chart_settings">Rate Chart Settings</string>
+    <string name="shift_wise_rate">Shift Wise Rate</string>
+    <string name="hint_shift_wise_rate">Morning 0.00 | Evening 0.00</string>
+    <string name="farmer_wise_rate">Farmer Wise Rate</string>
+    <string name="customer_app_settings">Customer App Settings</string>
+    <string name="show_advance_loan">Show advance/loan interest rate in farmer app</string>
+    <string name="hide_collection_rate">Hide Collection Rate</string>
+    <string name="show_collection_after_shift_finish">Show Collection After Shift Finish</string>
+    <string name="show_rate_chart">Show Rate Chart</string>
+    <string name="show_collection_after_invoice_save">Show Collection After Invoice Save</string>
+    <string name="milk_sale_settings">Milk Sale Settings</string>
+    <string name="billing_period">Billing Period</string>
+    <string name="rate_chart_history">Rate Chart History</string>
+    <string name="milk_sale_bill_print_setting">Milk Sale Bill Print Setting</string>
+    <string name="other_settings">Other Settings</string>
+    <string name="bank_details">Bank Details</string>
+    <string name="weighing_scale_format">Weighing Scale Format</string>
+    <string name="fat_format">FAT Format</string>
+    <string name="snf_format">SNF Format</string>
+    <string name="clr_lacto_format">CLR/Lacto Format</string>
+    <string name="contact_details">Contact Details</string>
+    <string name="center_logo">Center Logo</string>
+    <string name="center_users">Center Users</string>
+    <string name="add_user">Add User</string>
+    <string name="owner">Owner</string>
+    <string name="update_center_details">Update Center Details</string>
+    <string name="subscription_history">Subscription History</string>
+    <string name="update_billing_notes">After any purchase from Saral Dairy,the payment receipt will be created with above-mentioned details.</string>
+    <string name="update_billing_info">Update Billing Info</string>
+    <string name="all_farmers">All Farmers</string>
+    <string name="farmer_wise">Farmer Wise</string>
+    <string name="amount">Amount</string>
+    <string name="amount_hint_0">0.00</string>
+    <string name="round_off">Round Off</string>
+    <string name="round_down">Round down</string>
+    <string name="round_up">Round up</string>
+    <string name="update_deduction_details">Update Deduction Details</string>
+    <string name="add_extra_payment">Add Extra Payment</string>
+    <string name="update_extra_payment">Update Extra Payment</string>
+    <string name="select_start_time">Select Start Time</string>
+    <string name="select_end_time">Select End Time</string>
+    <string name="receipt_printing">Receipt Printing</string>
+    <string name="fat">FAT</string>
+    <string name="rate">Rate</string>
+    <string name="clr">CLR</string>
+    <string name="total_liter">Total Liter</string>
+    <string name="snf">SNF</string>
+    <string name="liter">Liter</string>
+    <string name="total_amount">Total Amount</string>
+    <string name="number_in_language">Number in language</string>
+    <string name="note">Note</string>
+    <string name="print_format">Print Format</string>
+    <string name="format_1">Format-1</string>
+    <string name="format_2">Format-2</string>
+    <string name="format_3">Format-3</string>
+    <string name="send_sms_for">Send SMS for</string>
+    <string name="signature_column">Signature Column</string>
+    <string name="zero_amount_column">Zero Amount Column</string>
+    <string name="select_language">Select Language</string>
+    <string name="ok">Ok</string>
+    <string name="cancel">Cancel</string>
+    <string name="select_columns">Select Columns</string>
+    <string name="automatic">Automatic</string>
+    <string name="feed_details">Feed Details</string>
+    <string name="average_invoice">Average Invoice</string>
+    <string name="separate_cow_buffalo">Separate Cow/Buffalo</string>
+    <string name="number_language">Number Language</string>
+    <string name="rate_column">Rate Column</string>
+    <string name="printerTitle">Printer</string>
+    <string name="laser_printer_title">Laser</string>
+    <string name="thermal_printer_title">Thermal</string>
+    <string name="morning_rate">Morning Rate</string>
+    <string name="evening_rate">Evening Rate</string>
+    <string name="evening_shift">Evening Shift</string>
+    <string name="shift_wise_agree">I wat to apply evening bonus only when there is a morning collection forthe farmer on same date</string>
+    <string name="farmer_wise_rate_note">Farmers milk rate can e set more or less by \'Rate Wise\' or \'Farmer Wise\'</string>
+    <string name="shift_wise_rate_note">The Amount will be added or subtracted according to the selected shift</string>
+    <string name="rate_chart_amount_hint">+/-0.00</string>
+    <string name="rate_chart_setting">Rate Chart Settings</string>
+    <string name="create_rate_chart">Create Rate Chart</string>
+    <string name="rate_chart_apply_other_center">Apply to other center</string>
+    <string name="receipt_notes">Receipt Notes</string>
+    <string name="weighing_scale_formate_notes">This option is applicable only if auto/online input from weighing scale is in use</string>
+    <string name="upload_logo">Upload Logo</string>
+    <string name="center_logo_note">This logo will be printed on bill print.</string>
+    <string name="find">Find</string>
+    <string name="data_access_collections">Data Access (Collections)</string>
+    <string name="center">Center</string>
+    <string name="update_user_permissions">Update User Permissions</string>
+    <string name="user_permissions">User Permissions</string>
+    <string name="loading">Loading...</string>
+    <string name="download">Downloading...</string>
+
+    <string name="validation_phone_no">Mobile number is required</string>
+    <string name="validation_digit_phone_no">Enter a valid 10-digit mobile number</string>
+    <string name="validation_password">Password is required</string>
+    <string name="validation_digit_password">Password must be at least 8 characters long</string>
+    <string name="validation_society_name">Society Name is required</string>
+    <string name="validation_society_code">Society Code is required</string>
+    <string name="validation_first_name">First Name is required</string>
+    <string name="validation_last_name">Last Name is required</string>
+    <string name="validation_select_gender">Please select your gender</string>
+    <string name="validation_confirm_password">Confirm your password</string>
+    <string name="validation_confirm_not_match_password">Confirm password does not match</string>
+    <string name="validation_email">Email is required</string>
+    <string name="validation_invalid_email">Enter a valid email address</string>
+    <string name="validation_otp">Please enter the OTP</string>
+    <string name="validation_invalid_otp">Enter a valid 6-digit OTP</string>
+    <string name="validation_new_password">New Password is required</string>
+    <string name="validation_gender_select">Please select a gender</string>
+    <string name="validation_dairy_name">Please enter dairy name</string>
+    <string name="validation_agree_terms_condition">You must agree to the terms and privacy policy</string>
+    <string name="organisation">Organisation</string>
+    <string name="organisation_name">Organisation Name</string>
+    <string name="user_management">User Management</string>
+    <string name="role_management">Role Management</string>
+    <string name="centers_map_view">Centers Map View</string>
+    <string name="organisation_name_english">Organisation Name(English)</string>
+    <string name="organisation_name_mother_tongue">Organisation Name (Mother Tongue)</string>
+    <string name="edit_organisation_details">Edit Organisation Details</string>
+    <string name="bank_name">Bank Name</string>
+    <string name="ifsc_code">IFSC Code</string>
+    <string name="account_name">Account Name</string>
+    <string name="aadhaar_no">Aadhaar Card No</string>
+    <string name="pan_no">PAN No</string>
+    <string name="contact_person">Contact Person</string>
+    <string name="contact_no">Contact No</string>
+    <string name="address">Address</string>
+    <string name="account_no">Account No</string>
+    <string name="bank_branch">Bank Branch</string>
+    <string name="active">Active</string>
+    <string name="total">Total</string>
+    <string name="inactive">InActive</string>
+    <string name="extra_information">Extra Information</string>
+    <string name="installment">Installment</string>
+    <string name="auto">Auto</string>
+    <string name="deduction_off">Deduction Off</string>
+    <string name="total_selected">Total/ Selected</string>
+    <string name="clear_all">Clear All</string>
+    <string name="select_all">Select All</string>
+    <string name="select_farmers">Select Farmers</string>
+    <string name="apply_other_farmers">Apply Other Farmers</string>
+    <string name="society_name">Society Name</string>
+    <string name="society_code">Society Code</string>
+    <string name="farmer_register">Farmer Register</string>
+    <string name="update_farmers_excel">Update Farmers Excel</string>
+    <string name="import_farmer_excel">Import Farmer Excel</string>
+    <string name="export_farmer_excel">Export Farmer Excel</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="share">Share</string>
+    <string name="save_pdf">Save PDF</string>
+    <string name="select_file">Select File</string>
+    <string name="download_sample">Download Sample</string>
+    <string name="download_rate_chart">Export Rate Chart</string>
+    <string name="charges">Charges</string>
+    <string name="center_charges">For every new center/route/BMC you are adding to your organization,you have to pay annual fee according to your subscription plan.</string>
+    <string name="center_type">Center Type</string>
+    <string name="vlc">VLC</string>
+    <string name="bmc">BMC</string>
+    <string name="add_center">Add Center</string>
+    <string name="morning">Morning</string>
+    <string name="evening">Evening</string>
+    <string name="cow">Cow</string>
+    <string name="buffalo">Buffalo</string>
+    <string name="search_by_farmer_code">Farmer Code, Name, Mobile No</string>
+    <string name="search_by_farmer_code_name_only">Farmer Code, Name</string>
+    <string name="accepted">Accepted :</string>
+    <string name="present">Present :</string>
+    <string name="absent">Absent :</string>
+    <string name="active_colon">Active : </string>
+    <string name="collection_adjustment">Collection Adjustment</string>
+    <string name="print">Print</string>
+    <string name="import_farmer">Import Collection Data</string>
+    <string name="update_collection_rate">Update Collection Rate</string>
+    <string name="short_by_farmer_code">Short By Farmer Code</string>
+    <string name="short_by_time">Short By Time</string>
+    <string name="daily_collection_sheet">Daily Collection Sheet</string>
+    <string name="select_date">Select Date</string>
+    <string name="payment_register">Payment Register</string>
+    <string name="bank_payment_print">Bank Payment Print</string>
+    <string name="bank_payment_file">Bank Payment File</string>
+    <string name="invoice_setting">Invoice Setting</string>
+
+    <string name="resend_in">Resend in</string>
+    <string name="resend_sec">sec</string>
+    <string name="location_turn_on">Please turn on your location</string>
+    <string name="logout_msg">Are you sure you want to logout ?</string>
+    <string name="delete_user_rights_msg">Are you sure you want to delete user rights ?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="farmer_selector">Farmer Selector</string>
+    <string name="rate_chart_update">Rate Chart Update</string>
+    <string name="rate_chart_update_msg">Are you certain you want to update the rates for all collections using the current rate card?</string>
+    <string name="update_collection">Update Collection</string>
+    <string name="receipt_printer">Receipt Printer</string>
+    <string name="milk_analyzer">Milk Analyzer</string>
+    <string name="weighing_scale">Weighing Scale</string>
+    <string name="remote_display">Remote Display</string>
+    <string name="add_collection">Add Collection</string>
+    <string name="bluetooth">Bluetooth</string>
+    <string name="usb">USB</string>
+    <string name="thermal_printer">Thermal Printer</string>
+    <string name="connection_test">Connection Test</string>
+    <string name="validation_select_collection_type">Please select collection type</string>
+    <string name="validation_select_payment_period_time">Please select payment period time</string>
+    <string name="validation_select_weighing_format">Please select weighing scale format</string>
+    <string name="validation_select_fat_format">Please select FAT format</string>
+    <string name="validation_select_snf_format">Please select SNF format</string>
+    <string name="validation_select_clr_format">Please select CLR format</string>
+    <string name="validation_select_milk_type">Please select milk type</string>
+    <string name="validation_select_previous_collection">Please select previous collection</string>
+    <string name="validation_select_collection_shift">Please select collection shift</string>
+    <string name="validation_previous_select_collection">Please select collection input</string>
+    <string name="on">on</string>
+    <string name="validation_select_start_time">Please select start time</string>
+    <string name="validation_select_end_time">Please select end time</string>
+    <string name="validation_start_end_less_than">Start time is less than the end time</string>
+    <string name="validation_morning_rate">Please enter morning rate</string>
+    <string name="validation_evening_rate">Please enter evening rate</string>
+    <string name="validation_farmer_wise_rate">Please select farmer rate</string>
+    <string name="validation_billing_period_milk_sale">Please select billing period time</string>
+    <string name="validation_rate_chart_history">Please select Rate Chart time</string>
+    <string name="validation_contact_name">Please enter your name</string>
+    <string name="validation_select_sms_type">Please select sms type</string>
+    <string name="validation_select_send_sms">Please select send sms type</string>
+    <string name="validation_center_name">Please enter center name</string>
+    <string name="validation_select_center_type">Please select center type</string>
+    <string name="validation_name_mother_tongue">Please enter name (mother tongue)</string>
+    <string name="validation_name_english">Please enter name (English)</string>
+    <string name="validation_name">Please enter name</string>
+    <string name="validation_select_mcc_id">Please Select MCC</string>
+    <string name="validation_select_plant_id">Please Select Plant</string>
+    <string name="validation_select_route_id">Please Select Route</string>
+    <string name="validation_select_bank">Please Select Bank Name</string>
+    <string name="validation_enter_account_no">Please enter account number</string>
+    <string name="validation_enter_ifsc_code">Please enter IFSC Code</string>
+    <string name="validation_invalid_enter_ifsc_code">Invalid IFSC code. It must be in the format: ABCD0123456</string>
+    <string name="validation_account_name">Please enter account name</string>
+    <string name="validation_invalid_account_no">Invalid account number. It must be between 8 and 18 digits.</string>
+    <string name="validation_aadhaar_no">Please enter Aadhaar number</string>
+    <string name="validation_invalid_aadhaar_no">Invalid Aadhaar number. It should start with a number between 2–9 and be 12 digits long.</string>
+    <string name="validation_enter_pan_no">Please enter PAN No</string>
+    <string name="validation_invalid_enter_pan_no">Invalid PAN number. It must be in the format: ABCDE1234F</string>
+    <string name="validation_enter_contact_person">Please enter contact person</string>
+    <string name="validation_enter_contact_no">Please enter contact no</string>
+    <string name="validation_enter_address">Please enter address</string>
+    <string name="no_data_found">No Data Found</string>
+    <string name="validation_farmer_code">please enter farmer code</string>
+    <string name="validation_bank_branch">Please enter bank branch name</string>
+    <string name="change">Change</string>
+    <string name="rate_chart_title">Rate Chart</string>
+    <string name="rate_chart_title_edit">Edit Rate Chart</string>
+    <string name="rate_chart_format">Rate Chart Format</string>
+    <string name="fat_steps">FAT Steps</string>
+    <string name="snf_steps">SNF Steps</string>
+    <string name="bonus_penalty">Bonus/Penalty</string>
+    <string name="bonus">Bonus</string>
+    <string name="penalty">Penalty</string>
+    <string name="from">From</string>
+    <string name="to">To</string>
+    <string name="validation_please_enter_from_rate">Please enter From</string>
+    <string name="validation_please_enter_to_rate">Please enter To</string>
+    <string name="validation_please_enter_rate">Please enter rate</string>
+    <string name="effective_shift">Effective Shift</string>
+    <string name="validation_effective_date">Please select effective date</string>
+    <string name="validation_effective_shift">Please select effective shift</string>
+    <string name="validation_effective_rate_chart">Please select rate chart</string>
+    <string name="validation_effective_excel_chart">Please select excel chart</string>
+    <string name="validation_please_select_bonus">Please select bonus/penalty</string>
+    <string name="excel_file">Excel File</string>
+    <string name="rate_chart_dialog_discard_desc">are you sure you want to discard this rate chart ?</string>
+    <string name="please_select_file">Please select file</string>
+    <string name="validation_enter_liter">Please enter Liter</string>
+    <string name="validation_enter_fat">Please enter Fat</string>
+    <string name="validation_enter_snf">Please enter Snf</string>
+    <string name="validation_enter_clr">Please enter CLR</string>
+    <string name="validation_enter_rate">Please enter rate</string>
+    <string name="login_session_expired">Login Session Expired</string>
+    <string name="auto_input">Auto Input</string>
+    <string name="line_ending">Line Ending</string>
+    <string name="zero_tare">Zero / Tare</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="connect">Connect</string>
+    <string name="close">Close</string>
+    <string name="collection_print">Collection Print</string>
+    <string name="save_print"><![CDATA[Save & Print]]></string>
+    <string name="collection_report">Collection Reports</string>
+    <string name="date_wise">Date Wise</string>
+    <string name="center_wise_summary">Center Wise Summary</string>
+    <string name="from_date_shift">From Date/Shift</string>
+    <string name="to_date_shift">To Date/Shift</string>
+    <string name="farmer_wise_report">Farmer Wise Report</string>
+    <string name="include_addition">Include Addition</string>
+    <string name="include_deduction">Include Deduction</string>
+    <string name="include_date_wise_summary">Include Date wise summary</string>
+    <string name="preview">Preview</string>
+    <string name="extra_filter">Extra Filter</string>
+    <string name="milk_status">Milk Status</string>
+    <string name="center_wise_sheet">Center wise sheet</string>
+    <string name="footer_with_total">Footer with total</string>
+    <string name="center_wise_report">Center Wise Report</string>
+    <string name="please_select_at_least_one_farmer">Please select at least one farmer</string>
+    <string name="please_select_at_least_one_center">Please select at least one center</string>
+    <string name="generate_invoice">Generate Invoice</string>
+    <string name="deduction">Deduction</string>
+    <string name="payment">Payment</string>
+    <string name="pending_invoice">Pending Invoice</string>
+    <string name="zero_type">Zero Type</string>
+    <string name="download_excel">Download Excel</string>
+    <string name="all">All</string>
+    <string name="select_bank">Select Bank</string>
+    <string name="default_bank">Default Bank</string>
+    <string name="cash_payment">Cash Payment</string>
+    <string name="role_list">Role List</string>
+    <string name="role_name">Role Name</string>
+    <string name="add_role">Add Role</string>
+    <string name="update_role">Update Role</string>
+    <string name="add_permission">Add Permission</string>
+    <string name="search_name_mobile_no">Search Name,mobile no</string>
+    <string name="update_user">Update User</string>
+    <string name="select_role">Select Role</string>
+    <string name="user_list">User List</string>
+    <string name="validation_role_name">Please enter role name</string>
+    <string name="validation_select_role_permission">Please select role permission</string>
+    <string name="delete_role_msg">Are you sure you want to delete this role ?</string>
+    <string name="delete_role">Delete Role</string>
+    <string name="include_paid">Include Paid</string>
+    <string name="balance">Balance</string>
+    <string name="add_advance">Add Advance</string>
+    <string name="advance_register">Advance Register</string>
+    <string name="interest_rate">Interest Rate</string>
+    <string name="comment">Comment</string>
+    <string name="filter">Filter</string>
+    <string name="select_mcc">Select MCC</string>
+    <string name="select_plant">Select Plant</string>
+    <string name="select_center">Select Center</string>
+    <string name="validation_role">Please select role</string>
+    <string name="validation_select_center">Please select center</string>
+    <string name="total_balance">Total Balance</string>
+    <string name="passbook">PassBook</string>
+    <string name="receive">Receive</string>
+    <string name="date">Date</string>
+    <string name="advance_amount">Advance Amount</string>
+    <string name="start_time_must_be_before_end_time">Start time must be before End time</string>
+    <string name="shift_duration_must_not_be_more_than_6_hours">Shift duration must not be more than 6 hours</string>
+    <string name="thank_you">Thank You</string>
+    <string name="centername">CenterName</string>
+    <string name="allTime">All Time</string>
+    <string name="previous_7_days">Previous 7 days</string>
+    <string name="previous_10_days">Previous 10 days</string>
+    <string name="previous_15_days">Previous 15 days</string>
+    <string name="previous_30_days">Previous 30 days</string>
+    <string name="current_financial_year">Current financial year</string>
+
+<!--    Menu Rights -->
+    <string name="menu_right_collection_add">Collection Add</string>
+    <string name="menu_right_collection_view">Collection View</string>
+    <string name="menu_right_collection_delete">Collection Delete</string>
+    <string name="menu_right_collection_update">Collection Update</string>
+    <string name="menu_right_collection_bulk_delete">Bulk Delete</string>
+    <string name="menu_right_collection_shift_time_restrict">Shift Time Restrictions</string>
+    <string name="menu_right_farmer_add">Farmer Add</string>
+    <string name="menu_right_farmer_view">Farmer View</string>
+    <string name="menu_right_farmer_delete">Farmer Delete</string>
+    <string name="menu_right_farmer_update">Farmer Update</string>
+    <string name="menu_right_rate_chart_change">Rate Chart Change</string>
+    <string name="menu_right_rate_chart_view">Rate Chart View</string>
+
+    <string name="access_not_found">Access Not Found</string>
+    <string name="choose_an_option">Choose an option</string>
+    <string name="gallery">Gallery</string>
+    <string name="camera">Camera</string>
+    <string name="offline_collection_added">Offline Collection Added</string>
+
+
+    <string-array name="app_laungage">
+        <!--        <item>Select Language</item>-->
+        <item>English</item>
+        <item>हिंदी</item>
+        <item>मराठी</item>
+        <item>ଓଡିଆ (ଓଡ଼ିଆ)</item>
+        <item>తెలుగు</item>
+        <item>ગુજરાતી</item>
+        <item>ਪੰਜਾਬੀ</item>
+    </string-array>
+
+    <string-array name="fat_format_arr">
+        <item>Round</item>
+        <item>Round Up</item>
+        <item>Round Down</item>
+        <item>Round Half Down</item>
+    </string-array>
+
+    <string-array name="clr_format_arr">
+        <item>As per analyser</item>
+        <item>One digit (00)</item>
+        <item>Step (00.5)</item>
+    </string-array>
+
+    <string-array name="data_access_arr">
+        <item>All Time</item>
+        <item>Current Shift</item>
+        <item>Today</item>
+        <item>Previous 7 days</item>
+        <item>Previous 10 days</item>
+        <item>Previous 15 days</item>
+        <item>Previous 30 days</item>
+        <item>Current financial year</item>
+        <item>From Date</item>
+    </string-array>
+
+    <string-array name="status_filter">
+        <item>All</item>
+        <item>Active</item>
+        <item>InActive</item>
+    </string-array>
+
+    <string-array name="extra_filter_status">
+        <item>Accepted</item>
+        <item>Rejected</item>
+        <item>Rotten</item>
+        <item>All</item>
+    </string-array>
+
+    <string-array name="extra_filter_zero_types">
+        <item>Non Zeros</item>
+        <item>Only Zeros</item>
+        <item>All</item>
+    </string-array>
+
+    <string-array name="collection_report_shift">
+        <item>Morning</item>
+        <item>Evening</item>
+    </string-array>
+
+    <string-array name="collection_report_milk_shift">
+        <item>All</item>
+        <item>Morning</item>
+        <item>Evening</item>
+    </string-array>
+
+    <string-array name="collection_report_milk_type">
+        <item>All</item>
+        <item>Cow</item>
+        <item>Buffalo</item>
+    </string-array>
+
+    <string-array name="collection_report_short_by">
+        <item>Date</item>
+        <item>Code</item>
+        <item>Name</item>
+        <item>Unit</item>
+        <item>Amount</item>
+        <item>Rate</item>
+    </string-array>
+
+    <string-array name="collection_report_order_by">
+        <item>Ascending</item>
+        <item>Descending</item>
+    </string-array>
+
+    <string-array name="collection_report_filter_order_by">
+        <item>Name Ascending</item>
+        <item>Name Descending</item>
+        <item>Latest</item>
+        <item>Oldest</item>
+    </string-array>
+
+    <string-array name="collection_report_milk_status">
+        <item>All</item>
+        <item>Accepted</item>
+        <item>Rejected</item>
+        <item>Rotten</item>
+    </string-array>
+
+</resources>

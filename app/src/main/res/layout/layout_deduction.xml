@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/_5sdp"
+    android:weightSum="2">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.app.saraldairy.ui.customviews.TextViewMedium
+            android:id="@+id/tvDeductionLbl"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="@dimen/_5sdp"
+            android:layout_weight="0.8"
+            android:text="@string/advance_deduction"
+            android:textColor="@color/color7E7E7E"
+            android:textSize="@dimen/_12sdp" />
+
+        <com.app.saraldairy.ui.customviews.TextViewMedium
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text=":"
+            android:textColor="@color/color7E7E7E"
+            android:textSize="@dimen/_12sdp" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvAdvanceDeduction"
+            android:layout_width="0dp"
+            android:layout_weight="1.2"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:drawableRight="@drawable/ic_dropdown"
+            android:layout_marginLeft="@dimen/_5sdp"
+            android:layout_marginRight="@dimen/_5sdp"
+            android:hint="@string/click_to_select"
+            android:textColor="@color/textColor"
+            android:textSize="@dimen/_12sdp" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:background="@color/colorEDEDED" />
+
+</LinearLayout>

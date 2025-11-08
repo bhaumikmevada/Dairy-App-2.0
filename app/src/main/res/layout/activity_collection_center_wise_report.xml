@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/white_bg"
+    tools:context=".ui.activities.reports.collections.CollectionCenterWiseReportActivity">
+
+    <include
+        android:id="@+id/layout_toolbar"
+        layout="@layout/custom_toolbar" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:layout_margin="@dimen/_10sdp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layout_toolbar"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="2"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:orientation="horizontal">
+
+            <com.app.saraldairy.ui.customviews.TextViewBold
+                android:layout_width="0dp"
+                android:layout_weight="0.6"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_11sdp"
+                android:layout_height="wrap_content"
+                android:text="@string/from_date_shift" />
+
+            <com.app.saraldairy.ui.customviews.TextViewRegular
+                android:id="@+id/tvDate"
+                android:layout_width="0dp"
+                android:layout_weight="0.7"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_3sdp"
+                android:gravity="center"
+                android:drawableRight="@drawable/ic_dropdown"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_12sdp" />
+
+            <com.app.saraldairy.ui.libraries.searchableSpinner.SearchableSpinner
+                android:id="@+id/spinnerFromShift"
+                android:layout_width="0dp"
+                android:layout_weight="0.7"
+                android:visibility="visible"
+                android:layout_marginLeft="@dimen/_5sdp"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <include layout="@layout/layout_view_line" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="2"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:orientation="horizontal">
+
+            <com.app.saraldairy.ui.customviews.TextViewBold
+                android:layout_width="0dp"
+                android:layout_weight="0.6"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_11sdp"
+                android:layout_height="wrap_content"
+                android:text="@string/to_date_shift" />
+
+            <com.app.saraldairy.ui.customviews.TextViewRegular
+                android:id="@+id/tvToDate"
+                android:layout_width="0dp"
+                android:layout_weight="0.7"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_3sdp"
+
+                android:gravity="center"
+                android:drawableRight="@drawable/ic_dropdown"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_12sdp" />
+
+
+            <com.app.saraldairy.ui.libraries.searchableSpinner.SearchableSpinner
+                android:id="@+id/spinnerToShift"
+                android:layout_width="0dp"
+                android:layout_weight="0.7"
+                android:visibility="visible"
+                android:layout_marginLeft="@dimen/_5sdp"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <include layout="@layout/layout_view_line" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="2"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:orientation="horizontal">
+
+            <com.app.saraldairy.ui.customviews.TextViewBold
+                android:layout_width="0dp"
+                android:layout_weight="0.6"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_11sdp"
+                android:layout_height="wrap_content"
+                android:text="@string/milk_type" />
+
+            <com.app.saraldairy.ui.libraries.searchableSpinner.SearchableSpinner
+                android:id="@+id/spinnerMilkType"
+                android:layout_width="0dp"
+                android:layout_weight="1.4"
+                android:visibility="visible"
+                android:layout_marginLeft="@dimen/_5sdp"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <include layout="@layout/layout_view_line" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="2"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:orientation="horizontal">
+
+            <com.app.saraldairy.ui.customviews.TextViewBold
+                android:layout_width="0dp"
+                android:layout_weight="0.6"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_11sdp"
+                android:layout_height="wrap_content"
+                android:text="@string/milk_status" />
+
+            <com.app.saraldairy.ui.libraries.searchableSpinner.SearchableSpinner
+                android:id="@+id/spinnerMilkStatus"
+                android:layout_width="0dp"
+                android:layout_weight="1.4"
+                android:visibility="visible"
+                android:layout_marginLeft="@dimen/_5sdp"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <include layout="@layout/layout_view_line" />
+
+        <CheckBox
+            android:id="@+id/chkDateWiseSummary"
+            style="@style/CheckBoxSettingCollectionTheme"
+            android:text="@string/include_date_wise_summary"
+            android:visibility="visible"
+            android:textSize="@dimen/_12sdp"
+            android:ellipsize="none" />
+
+        <include layout="@layout/layout_view_line" />
+
+        <com.app.saraldairy.ui.customviews.TextViewBold
+            android:layout_width="wrap_content"
+            android:textColor="@color/textColor"
+            android:textSize="@dimen/_11sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_height="wrap_content"
+            android:text="@string/excel_file" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:orientation="horizontal">
+
+            <CheckBox
+                android:id="@+id/chkCenterWiseSheet"
+                style="@style/CheckBoxSettingCollectionTheme"
+                android:text="@string/center_wise_sheet"
+                android:visibility="visible"
+                android:textSize="@dimen/_12sdp"
+                android:ellipsize="none" />
+
+            <CheckBox
+                android:id="@+id/chkFooterWithTotal"
+                style="@style/CheckBoxSettingCollectionTheme"
+                android:text="@string/footer_with_total"
+                android:visibility="visible"
+                android:layout_marginLeft="@dimen/_5sdp"
+                android:textSize="@dimen/_12sdp"
+                android:ellipsize="none" />
+
+        </LinearLayout>
+
+        <include layout="@layout/layout_view_line" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnDownload"
+                style="@style/AppButtonTheme"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:text="@string/download_excel"
+                android:textSize="@dimen/_12sdp"
+                />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnNext"
+                style="@style/AppButtonTheme"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginLeft="@dimen/_5sdp"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:text="@string/preview"
+                android:textSize="@dimen/_12sdp"
+                />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

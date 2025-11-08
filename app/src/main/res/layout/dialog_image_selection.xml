@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/dialog_background"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.app.saraldairy.ui.customviews.TextViewBold
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/choose_an_option"
+            android:padding="10dp"
+            android:textSize="@dimen/_16sdp"
+            android:textColor="@color/textColor"
+            android:gravity="center"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ColorGrayCc" />
+
+        <com.app.saraldairy.ui.customviews.TextViewMedium
+            android:id="@+id/tvGallery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/gallery"
+            android:padding="8dp"
+            android:gravity="center"
+            android:textSize="@dimen/_16sdp"
+            android:textColor="@color/textColor"
+            android:background="?android:attr/selectableItemBackground"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ColorGrayCc" />
+
+        <com.app.saraldairy.ui.customviews.TextViewMedium
+            android:id="@+id/tvCamera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/camera"
+            android:padding="8dp"
+            android:gravity="center"
+            android:textSize="@dimen/_16sdp"
+            android:textColor="@color/textColor"
+            android:background="?android:attr/selectableItemBackground"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ColorGrayCc" />
+
+        <com.app.saraldairy.ui.customviews.TextViewMedium
+            android:id="@+id/tvCancel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cancel"
+            android:paddingTop="8dp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:gravity="center"
+            android:textColor="@color/textColor"
+            android:textSize="@dimen/_16sdp"
+            android:background="?android:attr/selectableItemBackground"/>
+
+    </LinearLayout>
+</LinearLayout>

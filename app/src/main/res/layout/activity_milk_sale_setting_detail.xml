@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/white_bg"
+    tools:context=".ui.activities.center_info.MilkSaleSettingDetailActivity">
+
+    <include
+        android:id="@+id/layout_toolbar"
+        layout="@layout/custom_toolbar"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layout_toolbar"
+        android:layout_margin="@dimen/_10sdp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/llBillingPeriod"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/billing_period"
+                android:textSize="@dimen/_14sdp"
+                android:layout_marginLeft="@dimen/_10sdp"
+                android:textColor="@color/textColor" />
+
+            <include layout="@layout/layout_view_line" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvMilkBillingPeriod"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                tools:listitem="@layout/layout_radio_recycler"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llBillPrintSetting"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/milk_sale_bill_print_setting"
+                android:textSize="@dimen/_14sdp"
+                android:layout_marginLeft="@dimen/_10sdp"
+                android:textColor="@color/textColor" />
+
+            <include layout="@layout/layout_view_line" />
+
+            <include android:id="@+id/spinnerPrintLanguage"
+                layout="@layout/layout_spinner"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:weightSum="2">
+
+                <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/_5sdp"
+                    android:layout_weight="1.18"
+                    android:layout_gravity="center_vertical"
+                    android:text="@string/number_language"
+                    android:textColor="@color/textColor"
+                    android:textSize="@dimen/_12sdp" />
+
+                <com.app.saraldairy.ui.customviews.TextViewMedium
+                    android:layout_width="0dp"
+                    android:layout_weight="0.8"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text=":"
+                    android:textColor="@color/color7E7E7E"
+                    android:textSize="@dimen/_12sdp" />
+
+                <com.app.saraldairy.ui.customviews.TextViewMedium
+                    android:id="@+id/tvNumberLanguageSwitchLbl"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="OFF"
+                    android:gravity="center"
+                    android:layout_marginRight="@dimen/_5sdp"
+                    android:textColor="@color/color7E7E7E"
+                    android:textSize="@dimen/_12sdp" />
+
+                <com.app.saraldairy.ui.libraries.switch_lib.SwitchButton
+                    android:id="@+id/switchNumberLanguage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end|center"
+                    android:gravity="end|center"
+                    app:sb_background="@color/ColorGrayCc"
+                    app:sb_checkline_color="@color/white"
+                    app:sb_checked_color="@color/primary"
+                    app:sb_uncheckcircle_color="@color/white"
+                    app:sb_uncheckbutton_color="@color/white"
+                    app:sb_checkedbutton_color="@color/white"
+                    />
+
+            </LinearLayout>
+
+            <include layout="@layout/layout_view_line" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:weightSum="2">
+                <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                    android:id="@+id/tvPrinter"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/_5sdp"
+                    android:layout_weight="0.93"
+                    android:text="@string/printerTitle"
+                    android:textColor="@color/textColor"
+                    android:textSize="@dimen/_12sdp" />
+
+                <com.app.saraldairy.ui.customviews.TextViewMedium
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text=":"
+                    android:textColor="@color/color7E7E7E"
+                    android:textSize="@dimen/_12sdp" />
+
+                <com.app.saraldairy.ui.customviews.TextViewRegular
+                    android:id="@+id/tvAddPrinter"
+                    android:layout_width="0dp"
+                    android:layout_weight="1.05"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:drawableRight="@drawable/ic_dropdown"
+                    android:layout_marginLeft="@dimen/_5sdp"
+                    android:layout_marginRight="@dimen/_5sdp"
+                    android:hint="@string/click_to_select"
+                    android:textColor="@color/textColor"
+                    android:textSize="@dimen/_12sdp" />
+
+            </LinearLayout>
+
+            <include layout="@layout/layout_view_line" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:weightSum="2">
+                <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                    android:id="@+id/tvNoteLbl"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/_5sdp"
+                    android:layout_weight="0.93"
+                    android:text="@string/note"
+                    android:textColor="@color/textColor"
+                    android:textSize="@dimen/_12sdp" />
+
+                <com.app.saraldairy.ui.customviews.TextViewMedium
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text=":"
+                    android:textColor="@color/color7E7E7E"
+                    android:textSize="@dimen/_12sdp" />
+
+                <com.app.saraldairy.ui.customviews.TextViewRegular
+                    android:id="@+id/tvNote"
+                    android:layout_width="0dp"
+                    android:layout_weight="1.05"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:drawableRight="@drawable/ic_dropdown"
+                    android:layout_marginLeft="@dimen/_5sdp"
+                    android:layout_marginRight="@dimen/_5sdp"
+                    android:hint="@string/click_to_select"
+                    android:textColor="@color/textColor"
+                    android:textSize="@dimen/_12sdp" />
+
+            </LinearLayout>
+
+            <include layout="@layout/layout_view_line" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="2"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:orientation="horizontal">
+
+                <com.app.saraldairy.ui.customviews.TextViewMedium
+                    android:layout_width="0dp"
+                    android:layout_weight="0.95"
+                    android:layout_height="wrap_content"
+                    android:text="@string/print_format"
+                    android:textSize="@dimen/_14sdp"
+                    android:layout_gravity="center"
+                    android:textColor="@color/textColor" />
+
+                <com.app.saraldairy.ui.customviews.TextViewMedium
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=":"
+                    android:layout_gravity="center"
+                    android:textColor="@color/color7E7E7E"
+                    android:textSize="@dimen/_12sdp" />
+
+
+                <HorizontalScrollView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="@dimen/_5sdp"
+                    android:layout_marginRight="@dimen/_5sdp"
+                    android:layout_gravity="center"
+                    android:layout_height="wrap_content">
+                    <RadioGroup
+                        android:id="@+id/rgInvoicePrintFormat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbInvoiceFormat1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/format_1"
+                            android:layout_marginStart="@dimen/_minus5sdp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:textSize="@dimen/_13sdp"
+                            android:buttonTint="@color/primary" />
+
+                        <RadioButton
+                            android:id="@+id/rbInvoiceFormat2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/format_2"
+                            android:fontFamily="@font/poppins_regular"
+                            android:textSize="@dimen/_13sdp"
+                            android:buttonTint="@color/primary"
+                            android:layout_marginStart="16dp" />
+
+                    </RadioGroup>
+                </HorizontalScrollView>
+
+            </LinearLayout>
+
+            <include layout="@layout/layout_view_line" />
+
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSave"
+            style="@style/AppButtonTheme"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:text="@string/save"
+            />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

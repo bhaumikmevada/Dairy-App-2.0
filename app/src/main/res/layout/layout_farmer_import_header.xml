@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.app.saraldairy.ui.customviews.TextViewMedium
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:text="Farmer Code"
+        android:textColor="@color/textColor"
+        android:textSize="@dimen/_12sdp" />
+
+    <com.app.saraldairy.ui.customviews.TextViewMedium
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:text="Farmer Name"
+        android:textColor="@color/textColor"
+        android:textSize="@dimen/_14sdp" />
+
+    <com.app.saraldairy.ui.customviews.TextViewMedium
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:text="Mobile No"
+        android:textColor="@color/textColor"
+        android:textSize="@dimen/_14sdp" />
+
+    <com.app.saraldairy.ui.customviews.TextViewMedium
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:text="Error Message"
+        android:textColor="@color/textColor"
+        android:textSize="@dimen/_14sdp" />
+
+</LinearLayout>

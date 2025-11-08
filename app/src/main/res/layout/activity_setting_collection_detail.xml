@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/white_bg"
+    tools:context=".ui.activities.center_info.SettingCollectionDetailActivity">
+
+    <include
+        android:id="@+id/layout_toolbar"
+        layout="@layout/custom_toolbar"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layout_toolbar"
+        android:layout_margin="@dimen/_10sdp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/llCollectionType"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/collection_type"
+                android:textSize="@dimen/_16sdp"
+                android:layout_marginLeft="@dimen/_10sdp"
+                android:textColor="@color/textColor" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/colorEDEDED"
+                android:layout_marginTop="@dimen/_5sdp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCollectionType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                tools:listitem="@layout/layout_radio_recycler"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llMilkType"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/milk_type"
+                android:textSize="@dimen/_16sdp"
+                android:layout_marginLeft="@dimen/_10sdp"
+                android:textColor="@color/textColor" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/colorEDEDED"
+                android:layout_marginTop="@dimen/_5sdp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvMilkType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                tools:listitem="@layout/layout_radio_recycler"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llCollectionInput"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/collection_input"
+                android:textSize="@dimen/_16sdp"
+                android:layout_marginLeft="@dimen/_10sdp"
+                android:textColor="@color/textColor" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/colorEDEDED"
+                android:layout_marginTop="@dimen/_5sdp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCollectionInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                tools:listitem="@layout/layout_radio_recycler"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llShowPreviousCollection"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/show_previous_collection"
+                android:textSize="@dimen/_16sdp"
+                android:layout_marginLeft="@dimen/_10sdp"
+                android:textColor="@color/textColor" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/colorEDEDED"
+                android:layout_marginTop="@dimen/_5sdp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvShowPreviousCollection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                tools:listitem="@layout/layout_radio_recycler"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llCollectionShift"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/collection_shift"
+                android:textSize="@dimen/_16sdp"
+                android:layout_marginLeft="@dimen/_10sdp"
+                android:textColor="@color/textColor" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/colorEDEDED"
+                android:layout_marginTop="@dimen/_5sdp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCollectionShift"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                tools:listitem="@layout/layout_radio_recycler"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llMorningShiftTime"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                android:id="@+id/tvShiftTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/morning_shift_time"
+                android:textSize="@dimen/_16sdp"
+                android:textColor="@color/textColor" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/colorEDEDED"
+                android:layout_marginTop="@dimen/_5sdp" />
+
+            <com.app.saraldairy.ui.customviews.TextViewRegular
+                android:id="@+id/tvMorningShiftStartTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/_12sdp"
+                android:text="@string/select_start_time"
+                android:textSize="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/spinner_bg"
+                android:textColor="@color/textColor" />
+
+            <com.app.saraldairy.ui.customviews.TextViewRegular
+                android:id="@+id/tvMorningShiftEndTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/_12sdp"
+                android:text="@string/select_end_time"
+                android:textSize="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/spinner_bg"
+                android:textColor="@color/textColor" />
+
+            <com.app.saraldairy.ui.customviews.TextViewRegular
+                android:id="@+id/tvDescMorningShift"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Collections can only be added at the given shift timing."
+                android:textSize="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:textColor="@color/orangeColor" />
+
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/nestedScrollPrintSetting"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/collection_print_setting"
+                    android:textSize="@dimen/_16sdp"
+                    android:textColor="@color/textColor" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:background="@color/colorEDEDED"
+                    android:layout_marginTop="@dimen/_5sdp" />
+
+                <com.app.saraldairy.ui.customviews.TextViewMedium
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Select Print Language"
+                    android:textSize="@dimen/_14sdp"
+                    android:textColor="@color/textColor" />
+
+                <include android:id="@+id/spinnerPrintLanguage"
+                    layout="@layout/layout_spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:background="@color/colorEDEDED"
+                    android:layout_marginTop="@dimen/_5sdp" />
+
+
+
+                <com.app.saraldairy.ui.customviews.TextViewMedium
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/receipt_printing"
+                    android:textSize="@dimen/_15sdp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:textColor="@color/textColor" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:background="@color/colorEDEDED"
+                    android:layout_marginTop="@dimen/_5sdp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/rvReceiptPrint" />
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="3"
+                    android:rowCount="3"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:orientation="horizontal">
+
+                    <!-- First Row -->
+                    <CheckBox
+                        android:id="@+id/chk_FAT"
+                        style="@style/CheckBoxSettingCollectionTheme"
+                        android:text="@string/fat"
+                        android:ellipsize="none"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_margin="@dimen/_5sdp" />
+
+                    <CheckBox
+                        android:id="@+id/chk_SNF"
+                        style="@style/CheckBoxSettingCollectionTheme"
+                        android:text="@string/snf"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_margin="@dimen/_5sdp" />
+
+                    <CheckBox
+                        android:id="@+id/chk_CLR"
+                        style="@style/CheckBoxSettingCollectionTheme"
+                        android:text="@string/clr"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_margin="@dimen/_5sdp" />
+
+                    <!-- Second Row -->
+                    <CheckBox
+                        android:id="@+id/chk_Liter"
+                        style="@style/CheckBoxSettingCollectionTheme"
+                        android:text="@string/liter"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_margin="@dimen/_5sdp" />
+
+                    <CheckBox
+                        android:id="@+id/chk_Rate"
+                        style="@style/CheckBoxSettingCollectionTheme"
+                        android:text="@string/rate"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_margin="@dimen/_5sdp" />
+
+                    <CheckBox
+                        android:id="@+id/chk_Amount"
+                        style="@style/CheckBoxSettingCollectionTheme"
+                        android:text="@string/amount"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_margin="@dimen/_5sdp" />
+
+                    <!-- Third Row -->
+                    <CheckBox
+                        android:id="@+id/chk_TotalLiter"
+                        style="@style/CheckBoxSettingCollectionTheme"
+                        android:text="@string/total_liter"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_margin="@dimen/_5sdp" />
+
+                    <CheckBox
+                        android:id="@+id/chk_TotalAmount"
+                        style="@style/CheckBoxSettingCollectionTheme"
+                        android:text="@string/total_amount"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_margin="@dimen/_5sdp"
+                        android:layout_columnSpan="2" />
+
+                </GridLayout>
+
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:visibility="gone"
+                    android:background="@color/colorEDEDED"
+                    android:layout_marginTop="@dimen/_5sdp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:paddingLeft="@dimen/_5sdp"
+                        android:layout_weight="0.9">
+                        <CheckBox
+                            android:id="@+id/chk_LOGO"
+                            style="@style/CheckBoxSettingCollectionTheme"
+                            android:text="@string/center_logo"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.2">
+                        <CheckBox
+                            android:id="@+id/chk_NumberLang"
+                            style="@style/CheckBoxSettingCollectionTheme"
+                            android:text="@string/number_in_language"
+                            />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:background="@color/colorEDEDED"
+                    android:layout_marginTop="@dimen/_7sdp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:weightSum="2">
+                    <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                        android:id="@+id/tvExtraPaymentLbl"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="@dimen/_5sdp"
+                        android:layout_weight="0.8"
+                        android:text="@string/note"
+                        android:textColor="@color/textColor"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <com.app.saraldairy.ui.customviews.TextViewMedium
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text=":"
+                        android:textColor="@color/color7E7E7E"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <com.app.saraldairy.ui.customviews.TextViewRegular
+                        android:id="@+id/tvAddExtraPayment"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.2"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:drawableRight="@drawable/ic_dropdown"
+                        android:layout_marginLeft="@dimen/_5sdp"
+                        android:layout_marginRight="@dimen/_5sdp"
+                        android:hint="@string/click_to_select"
+                        android:textColor="@color/textColor"
+                        android:textSize="@dimen/_12sdp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:background="@color/colorEDEDED"
+                    android:layout_marginTop="@dimen/_5sdp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:orientation="horizontal">
+
+                    <com.app.saraldairy.ui.customviews.TextViewMedium
+                        android:layout_width="0dp"
+                        android:layout_weight="0.8"
+                        android:layout_height="wrap_content"
+                        android:text="@string/print_format"
+                        android:textSize="@dimen/_14sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:textColor="@color/textColor" />
+
+                    <com.app.saraldairy.ui.customviews.TextViewMedium
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" : "
+                        android:textSize="@dimen/_14sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:textColor="@color/textColor" />
+
+
+                    <HorizontalScrollView
+                        android:layout_width="0dp"
+                        android:layout_weight="1.2"
+                        android:layout_marginLeft="@dimen/_5sdp"
+                        android:layout_marginRight="@dimen/_5sdp"
+                        android:layout_height="wrap_content">
+                        <RadioGroup
+                            android:id="@+id/rgPrintFormat"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <RadioButton
+                                android:id="@+id/rbFormat1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/format_1"
+                                android:layout_marginStart="@dimen/_minus5sdp"
+                                android:fontFamily="@font/poppins_regular"
+                                android:textSize="@dimen/_13sdp"
+                                android:buttonTint="@color/primary" />
+
+                            <RadioButton
+                                android:id="@+id/rbFormat2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/format_2"
+                                android:fontFamily="@font/poppins_regular"
+                                android:textSize="@dimen/_13sdp"
+                                android:buttonTint="@color/primary"
+                                android:layout_marginStart="16dp" />
+
+                            <RadioButton
+                                android:id="@+id/rbFormat3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/format_3"
+                                android:fontFamily="@font/poppins_regular"
+                                android:textSize="@dimen/_13sdp"
+                                android:buttonTint="@color/primary"
+                                android:layout_marginStart="16dp" />
+
+                        </RadioGroup>
+                    </HorizontalScrollView>
+                </LinearLayout>
+
+
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:background="@color/colorEDEDED"
+                    android:layout_marginTop="@dimen/_5sdp" />
+
+
+                <include
+                    android:id="@+id/layoutPrintFormat"
+                    layout="@layout/layout_print" />
+
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSave"
+            style="@style/AppButtonTheme"
+            app:layout_constraintTop_toBottomOf="@id/tlConfirmNewPwd"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:text="@string/save"
+            />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

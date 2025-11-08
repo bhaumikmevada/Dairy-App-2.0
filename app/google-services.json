@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "527656665468",
+    "project_id": "saraldairy-67a74",
+    "storage_bucket": "saraldairy-67a74.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:527656665468:android:2aae54f83983b35532a4f9",
+        "android_client_info": {
+          "package_name": "com.app.saraldairy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQ0XUuw4tjLPg49IddMZn35tX-uJXH7Vk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

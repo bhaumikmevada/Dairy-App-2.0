@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvFrom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="10.0"
+            android:textColor="@color/color7E7E7E"
+            android:textSize="@dimen/_12sdp" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="->"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:textColor="@color/color7E7E7E"
+            android:textSize="@dimen/_12sdp" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvTo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="20.0"
+            android:textColor="@color/color7E7E7E"
+            android:textSize="@dimen/_12sdp" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvPrice"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="1000.0"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_2sdp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/color7E7E7E"
+            android:textSize="@dimen/_12sdp" />
+
+        <ImageView
+            android:id="@+id/ivClose"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:src="@drawable/ic_close"
+            app:tint="@color/color7E7E7E" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:background="@color/colorEDEDED" />
+
+</LinearLayout>

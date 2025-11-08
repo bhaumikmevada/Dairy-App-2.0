@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/white_bg"
+    tools:context=".ui.activities.farmers.FarmerExtraInfoActivity">
+
+    <include android:id="@+id/layout_toolbar"
+        layout="@layout/custom_toolbar" />
+
+    <LinearLayout
+        android:id="@+id/llInfoMain"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:layout_margin="@dimen/_10sdp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layout_toolbar"
+        app:layout_constraintBottom_toTopOf="@id/btnSave"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:orientation="horizontal">
+
+            <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/name"
+                android:textColor="@color/color7E7E7E"
+                android:textSize="@dimen/_14sdp" />
+
+            <com.app.saraldairy.ui.customviews.TextViewSemiBold
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" : "
+                android:textColor="@color/color7E7E7E"
+                android:textSize="@dimen/_13sdp" />
+
+            <com.app.saraldairy.ui.customviews.TextViewRegular
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.5"
+                android:text="Installment"
+                android:layout_marginLeft="@dimen/_5sdp"
+                android:layout_marginRight="@dimen/_5sdp"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_12sdp" />
+
+        </LinearLayout>
+
+        <include layout="@layout/layout_view_line" />
+
+        <com.app.saraldairy.ui.customviews.TextViewSemiBold
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/deduction_type"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:textColor="@color/textColor"
+            android:textSize="@dimen/_14sdp" />
+
+        <include layout="@layout/layout_view_line" />
+
+        <RadioGroup
+            android:id="@+id/rgDeductionType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvGenderLbl"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbAuto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/auto"
+                android:layout_marginStart="@dimen/_minus5sdp"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="@dimen/_13sdp"
+                android:buttonTint="@color/primary" />
+
+            <RadioButton
+                android:id="@+id/rbDeductionOff"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/deduction_off"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="@dimen/_13sdp"
+                android:buttonTint="@color/primary"
+                android:layout_marginStart="16dp" />
+
+            <RadioButton
+                android:id="@+id/rbFixed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fixed"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="@dimen/_13sdp"
+                android:buttonTint="@color/primary"
+                android:layout_marginStart="16dp" />
+
+        </RadioGroup>
+
+        <include layout="@layout/layout_view_line" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tlAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:visibility="gone"
+            app:errorIconDrawable="@null"
+            android:hint="@string/amount">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/_12sdp"
+                android:inputType="number"
+                android:text="0.00"
+                android:textColor="@color/black"
+                android:imeOptions="actionDone"
+                />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnSave"
+        style="@style/AppButtonTheme"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:layout_marginBottom="@dimen/_20sdp"
+        android:layout_marginLeft="@dimen/_10sdp"
+        android:layout_marginRight="@dimen/_10sdp"
+        android:text="@string/save"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

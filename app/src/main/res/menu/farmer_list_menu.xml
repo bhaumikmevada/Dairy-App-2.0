@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:id="@+id/menuFarmerRegister"
+        android:title="@string/farmer_register" />
+    <item android:id="@+id/menuImportFarmerExcel"
+        android:title="@string/import_farmer_excel" />
+<!--    <item android:id="@+id/menuUpdateFarmersExcel"-->
+<!--        android:title="@string/update_farmers_excel" />-->
+    <item android:id="@+id/menuExportFarmer"
+        android:title="@string/export_farmer_excel" />
+
+</menu>

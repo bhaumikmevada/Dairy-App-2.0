@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_5sdp">
+
+    <com.app.saraldairy.ui.customviews.TextViewMedium
+        android:id="@+id/tvDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        android:textSize="@dimen/_14sdp" />
+
+    <com.app.saraldairy.ui.customviews.TextViewMedium
+        android:id="@+id/tvName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:textColor="@color/textColor"
+        android:textSize="@dimen/_13sdp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="5"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:orientation="horizontal">
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvFat"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_12sdp"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textColor="@color/textColor"
+            android:text="0.00" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvSnf"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_12sdp"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textColor="@color/textColor"
+            android:text="0.00" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvCLR"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_12sdp"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textColor="@color/textColor"
+            android:text="0.00" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvLiter"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_12sdp"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textColor="@color/textColor"
+            android:text="0.00" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvRate"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_12sdp"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textColor="@color/textColor"
+            android:text="0.00" />
+
+    </LinearLayout>
+
+    <include layout="@layout/layout_view_line" />
+
+</LinearLayout>

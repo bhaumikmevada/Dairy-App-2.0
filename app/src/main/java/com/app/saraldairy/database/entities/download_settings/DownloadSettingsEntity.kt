@@ -1,0 +1,50 @@
+package com.app.saraldairy.database.entities.download_settings
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity
+data class DownloadSettingsEntity (
+    @PrimaryKey(autoGenerate = true) val id : Int = 0,
+    val settingId : String,
+    val sDID : String,
+    val collectionType : String,
+    val milkType : String,
+    val collectionShift : String,
+    val paymentPeriodId : String,
+    val collectionInput : String,
+    val showPreviousCollection : String,
+    val allowOfflineCollection : String,
+    val morningStartTime : String,
+    val morningEndTime : String,
+    val eveningStartTime : String,
+    val eveningEndTime : String,
+    val sMSType : String,
+    val sendSMS : String,
+    val allowFarmerSMSLinkInAPP : String,
+    val centerNameSMS : String,
+    val allowTotalInCollectionSMS : String,
+    val allowRateChartSettings : String,
+    val morningShiftRateChart : String,
+    val eveningShiftRateChart : String,
+    val farmerWiseRate : String,
+    val allowShowAdvanceLoanIInterestRate : String,
+    val allowShowRateChart : String,
+    val allowShowCollectionAfterInvoice : String,
+    val allowShowCollectionAfterShift : String,
+    val allowHideCollectionRate : String,
+    val billingPeriod : String,
+    val allowBankDetails : String,
+    val weighingScaleFormat : String,
+    val fatFormat : String,
+    val sNFFormat : String,
+    val cLRFormat : String,
+    val centerLogo : String,
+    val allowComputerLogin : String,
+    val contactPerson : String,
+    val contactNumber : String,
+    val cDate : String,
+    val cUserId : String,
+    val mDate : String,
+    val mUserId : String
+)

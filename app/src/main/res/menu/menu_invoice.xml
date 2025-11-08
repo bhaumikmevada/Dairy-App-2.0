@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:id="@+id/menuPaymentRegister"
+        android:title="@string/payment_register" />
+
+    <item android:id="@+id/menuBankPaymentPrint"
+        android:title="@string/bank_payment_print" />
+
+    <item android:id="@+id/menuBankPaymentFile"
+        android:title="@string/bank_payment_file" />
+
+    <item android:id="@+id/menuInvoiceSetting"
+        android:title="@string/invoice_settings" />
+</menu>

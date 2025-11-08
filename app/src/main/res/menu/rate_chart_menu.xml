@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:id="@+id/menuRateChartSetting"
+        android:title="@string/rate_chart_setting" />
+
+    <item android:id="@+id/menuDownloadRate"
+        android:title="@string/download_rate_chart" />
+
+    <item android:id="@+id/menuCreateRate"
+        android:title="@string/create_rate_chart" />
+
+    <item android:id="@+id/menuRateChartOtherCenter"
+        android:title="@string/rate_chart_apply_other_center" />
+
+</menu>
