@@ -345,7 +345,7 @@ class FarmerExcelActivity : BaseActivity() {
         val importFarmer = tableDataList.map { map ->
             ImportFarmerDetail(
                 accountNumber = map.accountNumber,
-                name = map.name,
+//                name = map.name,
                 nameEnglish = map.nameEnglish,
                 mobile = map.mobile,
                 code = map.code,

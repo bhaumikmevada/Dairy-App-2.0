@@ -75,6 +75,44 @@
 
         <include layout="@layout/layout_view_line" />
 
+        <com.app.saraldairy.ui.customviews.TextViewMedium
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/master_reports"
+            android:textSize="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:background="@drawable/rounded_light_primary"
+            android:textColor="@color/black"
+            android:padding="@dimen/_8sdp" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvCenterList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/center_list"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:drawableEnd="@drawable/ic_arrow"
+            android:textSize="@dimen/_14sdp"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:padding="@dimen/_5sdp" />
+
+        <include layout="@layout/layout_view_line" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvFarmerList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/farmer_list"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:drawableEnd="@drawable/ic_arrow"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:textSize="@dimen/_14sdp"
+            android:padding="@dimen/_5sdp" />
+
+        <include layout="@layout/layout_view_line" />
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

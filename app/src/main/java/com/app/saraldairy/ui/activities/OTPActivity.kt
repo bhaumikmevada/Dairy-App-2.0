@@ -9,7 +9,9 @@ import android.util.Log
 import androidx.annotation.RequiresApi
 import com.app.saraldairy.R
 import com.app.saraldairy.databinding.ActivityOtpactivityBinding
+import com.app.saraldairy.utils.AppConstants
 import com.app.saraldairy.utils.CommonUtils
+import com.app.saraldairy.utils.PreferenceUtils
 import com.app.saraldairy.utils.ToastUtils
 
 class OTPActivity : BaseActivity() {
@@ -37,6 +39,8 @@ class OTPActivity : BaseActivity() {
         if(CommonUtils.checkInternet(this)){
             val map = HashMap<String,String>()
             map["UserName"] = mobileNo
+            map["DeviceToken"] = PreferenceUtils.getString(AppConstants.PREF_FIREBASE_TOKEN).toString()
+
             authViewModel.getForgotPassword(this,map)
         }else{
             ToastUtils.showNoInternetToast(this)
@@ -162,6 +166,7 @@ class OTPActivity : BaseActivity() {
         resendTimer()
         val map = HashMap<String,String>()
         map["UserName"] = mobileNo
+        map["DeviceToken"] = PreferenceUtils.getString(AppConstants.PREF_FIREBASE_TOKEN).toString()
         authViewModel.getForgotPassword(this,map)
     }
 

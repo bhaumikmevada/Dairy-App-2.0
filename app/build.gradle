@@ -96,11 +96,12 @@ dependencies {
     //Firebase
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation 'com.google.firebase:firebase-auth:23.0.0'
-
+    implementation("com.google.firebase:firebase-messaging")
     // Add the dependencies for the Crashlytics and Analytics libraries
     // When using the BoM, you don't specify versions in Firebase library dependencies
     implementation("com.google.firebase:firebase-crashlytics")
     implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-auth")
 
     //Excel File Read
     implementation 'org.apache.poi:poi:5.2.3'

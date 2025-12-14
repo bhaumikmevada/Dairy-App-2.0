@@ -3,7 +3,6 @@ agp = "8.6.1"
 circleimageview = "3.1.0"
 converterGson = "2.11.0"
 dexter = "6.2.3"
-firebaseBom = "33.7.0"
 flexbox = "3.0.0"
 hiltAndroid = "2.51.1"
 kotlin = "1.9.0"
@@ -38,9 +37,6 @@ androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "
 circleimageview = { module = "de.hdodenhof:circleimageview", version.ref = "circleimageview" }
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "converterGson" }
 dexter = { module = "com.karumi:dexter", version.ref = "dexter" }
-firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
-firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
-firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 flexbox = { module = "com.google.android.flexbox:flexbox", version.ref = "flexbox" }
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hiltAndroid" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hiltAndroid" }

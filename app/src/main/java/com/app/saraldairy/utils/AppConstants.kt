@@ -166,7 +166,7 @@ class AppConstants {
         const val PREF_ANALYZER_FORMAT_SELECTED = "pref_analyzer_format_selected"
         const val PREF_SELECTED_FARMER = "pref_selected_farmer"
         const val PREF_SELECTED_FARMER_IS_ALL = "pref_selected_farmer_is_all"
-        const val PREF_SELECTED_CENTER_IS_ALL = "pref_selected_center_is_all"
+        const val PREF_FIREBASE_TOKEN = "pref_firebase_token"
 
 
     }

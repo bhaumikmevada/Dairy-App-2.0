@@ -52,6 +52,7 @@
     <string name="order_by">Order By</string>
 
     <!--    Settings String-->
+    <string name="center_status">Center Status</string>
     <string name="change_password">Change Password</string>
     <string name="center_info">Center Information</string>
     <string name="app_lock">App Lock</string>
@@ -434,7 +435,10 @@
     <string name="collection_print">Collection Print</string>
     <string name="save_print"><![CDATA[Save & Print]]></string>
     <string name="collection_report">Collection Reports</string>
+    <string name="master_reports">Master Reports</string>
     <string name="date_wise">Date Wise</string>
+    <string name="center_list">Center List</string>
+    <string name="farmer_list">Farmer List</string>
     <string name="center_wise_summary">Center Wise Summary</string>
     <string name="from_date_shift">From Date/Shift</string>
     <string name="to_date_shift">To Date/Shift</string>
@@ -452,6 +456,8 @@
     <string name="please_select_at_least_one_center">Please select at least one center</string>
     <string name="generate_invoice">Generate Invoice</string>
     <string name="deduction">Deduction</string>
+    <string name="deduction_details">Deduction Details</string>
+    <string name="rate_details">Rate Details</string>
     <string name="payment">Payment</string>
     <string name="pending_invoice">Pending Invoice</string>
     <string name="zero_type">Zero Type</string>
@@ -501,7 +507,7 @@
     <string name="previous_30_days">Previous 30 days</string>
     <string name="current_financial_year">Current financial year</string>
 
-<!--    Menu Rights -->
+    <!--    Menu Rights -->
     <string name="menu_right_collection_add">Collection Add</string>
     <string name="menu_right_collection_view">Collection View</string>
     <string name="menu_right_collection_delete">Collection Delete</string>
@@ -620,6 +626,12 @@
         <item>Accepted</item>
         <item>Rejected</item>
         <item>Rotten</item>
+    </string-array>
+
+    <string-array name="center_list_status_report">
+        <item>All</item>
+        <item>Active</item>
+        <item>Reject</item>
     </string-array>
 
 </resources>

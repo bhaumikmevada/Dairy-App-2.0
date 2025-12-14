@@ -5,7 +5,9 @@ import android.os.Bundle
 import com.app.saraldairy.R
 import com.app.saraldairy.databinding.ActivityForgotPasswordBinding
 import com.app.saraldairy.utils.AlertDialogListener
+import com.app.saraldairy.utils.AppConstants
 import com.app.saraldairy.utils.CommonUtils
+import com.app.saraldairy.utils.PreferenceUtils
 import com.app.saraldairy.utils.ToastUtils
 import com.app.saraldairy.utils.Validations
 import es.dmoral.toasty.Toasty
@@ -54,6 +56,7 @@ class ForgotPasswordActivity : BaseActivity() {
 
         val map = HashMap<String,String>()
         map["UserName"] = binding.etMobileNo.text.toString()
+        map["DeviceToken"] = PreferenceUtils.getString(AppConstants.PREF_FIREBASE_TOKEN).toString()
 
         authViewModel.getForgotPassword(this,map)
 

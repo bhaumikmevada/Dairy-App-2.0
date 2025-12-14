@@ -9,6 +9,8 @@ import com.app.saraldairy.ui.activities.reports.collections.CollectionCenterWise
 import com.app.saraldairy.ui.activities.reports.collections.CollectionDateWiseReportActivity
 import com.app.saraldairy.ui.activities.reports.collections.CollectionFarmerWiseReportActivity
 import com.app.saraldairy.ui.activities.reports.collections.DateCenterReportActivity
+import com.app.saraldairy.ui.activities.reports.masters.CenterListActivity
+import com.app.saraldairy.ui.activities.reports.masters.FarmerListReportActivity
 import com.app.saraldairy.utils.AppConstants
 import com.app.saraldairy.utils.PreferenceUtils
 
@@ -48,6 +50,15 @@ class ReportActivity : BaseActivity() {
             PreferenceUtils.removeKey(AppConstants.PREF_SELECTED_FARMER_IS_ALL)
             startActivity(Intent(this,CollectionFarmerWiseReportActivity::class.java))
         }
+
+        binding.tvCenterList.setOnClickListener {
+            startActivity(Intent(this,CenterListActivity::class.java))
+        }
+
+        binding.tvFarmerList.setOnClickListener {
+            startActivity(Intent(this,FarmerListReportActivity::class.java))
+        }
+
     }
 
 }

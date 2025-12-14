@@ -11,6 +11,7 @@ import com.app.saraldairy.databinding.ActivityDashboardBinding
 import com.app.saraldairy.models.DashboardModel
 import com.app.saraldairy.models.GetAllSocietyListModel
 import com.app.saraldairy.models.LoginModel
+import com.app.saraldairy.services.MyFirebaseMessagingService.Companion.TAG
 import com.app.saraldairy.ui.activities.center_info.CollectionCenterListActivity
 import com.app.saraldairy.ui.adapters.DashboardAdapter
 import com.app.saraldairy.utils.AppConstants
@@ -23,6 +24,8 @@ import com.app.saraldairy.utils.AppConstants.Companion.PREF_USER_RIGHTS_ARRAY
 import com.app.saraldairy.utils.CommonUtils
 import com.app.saraldairy.utils.PreferenceUtils
 import com.google.common.reflect.TypeToken
+import com.google.firebase.messaging.FirebaseMessaging
+
 import com.google.gson.Gson
 
 
@@ -50,6 +53,20 @@ class DashboardActivity : BaseActivity() {
 
         CommonUtils.checkSubscriptionExpired(this)
 
+        retrieveFCMToken()
+
+    }
+
+    fun retrieveFCMToken() {
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            if (!task.isSuccessful) {
+                Log.w(TAG, "Token fetch failed", task.exception)
+                return@addOnCompleteListener
+            }
+            val token = task.result
+            Log.d(TAG, "FCM Token: $token")
+
+        }
     }
 
     private fun addDashboardList(){

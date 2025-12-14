@@ -1,6 +1,7 @@
 package com.app.saraldairy.ui.activities
 
 import android.Manifest
+import android.app.NotificationManager
 import android.content.Intent
 import android.content.IntentSender
 import android.content.pm.PackageManager
@@ -8,6 +9,7 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.location.Location
 import android.location.LocationManager
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.Spannable
@@ -21,6 +23,7 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.app.saraldairy.DairyApp
@@ -40,6 +43,7 @@ import com.app.saraldairy.database.entities.settings.PaymentRegisterSettingEntit
 import com.app.saraldairy.database.entities.settings.SettingsEntity
 import com.app.saraldairy.databinding.ActivityLoginBinding
 import com.app.saraldairy.models.GetSettingsModel
+import com.app.saraldairy.services.MyFirebaseMessagingService.Companion.TAG
 import com.app.saraldairy.ui.adapters.CenterUsersAdapter
 import com.app.saraldairy.utils.AlertDialogListener
 import com.app.saraldairy.utils.AppConstants
@@ -57,6 +61,9 @@ import com.google.android.gms.location.LocationSettingsRequest
 import com.google.android.gms.location.LocationSettingsResponse
 import com.google.android.gms.location.SettingsClient
 import com.google.android.gms.tasks.Task
+import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
+import com.google.firebase.messaging.FirebaseMessaging
 import es.dmoral.toasty.Toasty
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -70,6 +77,7 @@ class LoginActivity : BaseActivity() {
     private lateinit var fusedLocationProviderClient: FusedLocationProviderClient
     companion object{
         private const val PERMISSION_REQUEST_ACCESS_LOCATION = 100
+        private const val PERMISSION_REQUEST_NOTIFICATION = 101
     }
 
     private var latitude = "0.0"
@@ -84,16 +92,30 @@ class LoginActivity : BaseActivity() {
 
         initView()
         setListeners()
+        requestNotificationPermission() // Add this to request notification permission early
         getCurrentLocation()
         observeLoginApi()
 //        observeDownloadSettingApi()
         observeGetAllSettings()
+
+        Log.d("TAG", "onCreate: ")
 
     }
 
     override fun onResume() {
         super.onResume()
         getCurrentLocation()
+        retrieveFCMToken()
+    }
+
+    // Add this new method to handle notification permission request
+    private fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) { // Android 13+
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), PERMISSION_REQUEST_NOTIFICATION)
+            }
+        }
+        // For versions below Android 13, notifications are enabled by default (no runtime permission needed)
     }
 
     private fun getCurrentLocation(){
@@ -127,7 +149,7 @@ class LoginActivity : BaseActivity() {
             val task: Task<LocationSettingsResponse> = settingsClient.checkLocationSettings(builder.build())
 
             task.addOnSuccessListener { locationSettingsResponse ->
-                        Log.d("TAG", "addOnSuccessListener")
+                Log.d("TAG", "addOnSuccessListener")
 
                 fusedLocationProviderClient.requestLocationUpdates(
                     LocationRequest.create().apply {
@@ -185,7 +207,7 @@ class LoginActivity : BaseActivity() {
     private fun checkLocationPermission() : Boolean{
 
         if(ActivityCompat.checkSelfPermission(this,
-            Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
+                Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
             ActivityCompat.checkSelfPermission(this,Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED){
             return true
         }
@@ -210,6 +232,17 @@ class LoginActivity : BaseActivity() {
 
             }else{
                 Log.d("TAG", "onRequestPermissionsResult: ")
+            }
+        } else if (requestCode == PERMISSION_REQUEST_NOTIFICATION) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Log.d(TAG, "Notification permission granted")
+                // Optionally, you can now ensure FCM token is refreshed or proceed with notification setup
+                retrieveFCMToken()
+            } else {
+                Log.d(TAG, "Notification permission denied")
+                // Optionally, show a toast or dialog explaining why notifications are useful
+                Toast.makeText(this, "Notifications are recommended for app updates and alerts.", Toast.LENGTH_SHORT).show()
+                // You can still proceed, but notifications won't work until user enables them in settings
             }
         }
     }
@@ -259,18 +292,18 @@ class LoginActivity : BaseActivity() {
 
 
         binding.btnLogin.setOnClickListener {
-           if(Validations.validateMobileNumber(this,binding.etMobileNo,binding.tlMobileNo)
-               && Validations.validatePassword(this,binding.etPassword,binding.tlPassword)){
+            if(Validations.validateMobileNumber(this,binding.etMobileNo,binding.tlMobileNo)
+                && Validations.validatePassword(this,binding.etPassword,binding.tlPassword)){
 
-               Log.d("TAG", "getCurrentLocation: latitude: $latitude, longitude: $longitude")
+                Log.d("TAG", "getCurrentLocation: latitude: $latitude, longitude: $longitude")
 
-               if(CommonUtils.checkInternet(this)){
-                  getLogin()
-               }else{
-                   ToastUtils.showNoInternetToast(this)
-               }
+                if(CommonUtils.checkInternet(this)){
+                    getLogin()
+                }else{
+                    ToastUtils.showNoInternetToast(this)
+                }
 
-           }
+            }
 
         }
 
@@ -725,6 +758,8 @@ class LoginActivity : BaseActivity() {
         }
     }
 
+
+
     private fun getLogin() {
 
         val map = HashMap<String,String>()
@@ -734,12 +769,22 @@ class LoginActivity : BaseActivity() {
         map["Latitude"] = latitude
         map["Longitude"] = longitude
         map["DeviceInformation"] = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID).toString()
-
-
+        map["DeviceToken"] = PreferenceUtils.getString(AppConstants.PREF_FIREBASE_TOKEN).toString()
 
         authViewModel.getLogin(this,map)
 
     }
 
+    fun retrieveFCMToken() {
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            if (!task.isSuccessful) {
+                Log.w(TAG, "Token fetch failed", task.exception)
+                return@addOnCompleteListener
+            }
+            val token = task.result
+            Log.d(TAG, "FCM Token: $token")
+            PreferenceUtils.saveString(AppConstants.PREF_FIREBASE_TOKEN,token)
 
+        }
+    }
 }

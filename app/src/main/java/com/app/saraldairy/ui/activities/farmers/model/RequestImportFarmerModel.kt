@@ -11,7 +11,7 @@ data class RequestImportFarmerModel(
 
 data class ImportFarmerDetail(
     val code : String,
-    val name : String,
+//    val name : String,
     val firstName : String,
     val lastName : String,
     val societyCode : String,
