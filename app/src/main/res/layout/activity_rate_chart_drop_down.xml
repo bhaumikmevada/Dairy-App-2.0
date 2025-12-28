@@ -40,6 +40,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/rate_chart_history"
                 android:textSize="@dimen/_14sdp"
+                android:visibility="gone"
                 android:layout_marginLeft="@dimen/_10sdp"
                 android:textColor="@color/textColor" />
 

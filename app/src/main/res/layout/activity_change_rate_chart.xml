@@ -85,14 +85,25 @@
                 android:orientation="horizontal">
 
                 <RadioButton
+                    android:id="@+id/rMilkbAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_20sdp"
+                    android:text="@string/all"
+                    android:fontFamily="@font/poppins_regular"
+                    android:textSize="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_minus5sdp"
+                    android:buttonTint="@color/primary"
+                    />
+
+                <RadioButton
                     android:id="@+id/rbCow"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/_20sdp"
                     android:text="@string/cow"
                     android:padding="0dp"
-                    android:layout_marginStart="@dimen/_minus5sdp"
                     android:fontFamily="@font/poppins_regular"
                     android:textSize="@dimen/_12sdp"
+                    android:layout_marginStart="16dp"
                     android:buttonTint="@color/primary" />
 
                 <RadioButton
@@ -125,14 +136,25 @@
                 android:orientation="horizontal">
 
                 <RadioButton
+                    android:id="@+id/rbEffectAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_20sdp"
+                    android:text="@string/all"
+                    android:fontFamily="@font/poppins_regular"
+                    android:textSize="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_minus5sdp"
+                    android:buttonTint="@color/primary"
+                    />
+
+                <RadioButton
                     android:id="@+id/rbMorning"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/_20sdp"
                     android:text="@string/morning"
                     android:padding="0dp"
-                    android:layout_marginStart="@dimen/_minus5sdp"
                     android:fontFamily="@font/poppins_regular"
                     android:textSize="@dimen/_12sdp"
+                    android:layout_marginStart="16dp"
                     android:buttonTint="@color/primary" />
 
                 <RadioButton

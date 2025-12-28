@@ -64,6 +64,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
+            android:visibility="gone"
             android:orientation="horizontal">
 
             <LinearLayout
@@ -138,6 +139,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
+            android:visibility="gone"
             android:orientation="horizontal">
 
             <LinearLayout

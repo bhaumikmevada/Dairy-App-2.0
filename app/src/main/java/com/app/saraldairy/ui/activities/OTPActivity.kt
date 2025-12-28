@@ -151,7 +151,13 @@ class OTPActivity : BaseActivity() {
                         finish()
                         finishAffinity()
 
-                    }else{
+                    }
+                    else if(type == "login"){
+                        startActivity(Intent(this@OTPActivity, DashboardActivity::class.java))
+                        finish()
+                        finishAffinity()
+                    }
+                    else{
                         startActivity(Intent(this@OTPActivity, ResetPasswordActivity::class.java)
                             .putExtra("mobile",mobileNo))
                     }

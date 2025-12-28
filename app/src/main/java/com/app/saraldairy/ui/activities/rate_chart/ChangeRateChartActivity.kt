@@ -396,7 +396,14 @@ class ChangeRateChartActivity : BaseActivity() {
             val selectedRadioButton = findViewById<RadioButton>(it)
             selectedRadioButton?.let {
                 val selectedText = it.text.toString()
-                effectiveShift = if (selectedText == getString(R.string.morning)) "M" else "E"
+//                effectiveShift = if (selectedText == getString(R.string.morning)) "M" else "E"
+                if(selectedText == getString(R.string.all)){
+                    effectiveShift = "A"
+                }else if(selectedText == getString(R.string.morning)){
+                    effectiveShift = "M"
+                }else {
+                    effectiveShift = "E"
+                }
             }
         }
 
@@ -404,7 +411,14 @@ class ChangeRateChartActivity : BaseActivity() {
             val selectedRadioButton = findViewById<RadioButton>(it)
             selectedRadioButton?.let {
                 val selectedText = it.text.toString()
-                milkType = if (selectedText == getString(R.string.cow)) "C" else "B"
+                milkType = if(selectedText == getString(R.string.all)){
+                    "A"
+                }else if(selectedText == getString(R.string.cow)){
+                    "C"
+                }else {
+                    "B"
+                }
+//                milkType = if (selectedText == getString(R.string.cow)) "C" else "B"
             }
         }
 

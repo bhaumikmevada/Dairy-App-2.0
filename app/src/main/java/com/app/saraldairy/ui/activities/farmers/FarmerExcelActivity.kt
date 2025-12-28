@@ -254,7 +254,7 @@ class FarmerExcelActivity : BaseActivity() {
                 // Create Header Row
                 val headerRow = sheet.createRow(0)
                 val headers = arrayOf("Code","FirstName","LastName","Society","SocietyCode",
-                    "Name","Name English","Mobile","Milk","Bank Name",
+                    "NameEnglish","Mobile","Milk","BankName",
                     "IFSC Code","Account Number","Branch","Status","DateAdded")
 
                 headers.forEachIndexed { index, header ->
@@ -269,16 +269,16 @@ class FarmerExcelActivity : BaseActivity() {
                     row.createCell(2).setCellValue(customer.lastName ?: "")
                     row.createCell(3).setCellValue(customer.society ?: "")
                     row.createCell(4).setCellValue(customer.societyCode ?: "")
-                    row.createCell(5).setCellValue(customer.name ?: "")
-                    row.createCell(6).setCellValue(customer.nameEnglish ?: "")
-                    row.createCell(7).setCellValue(customer.mobile ?: "")
-                    row.createCell(8).setCellValue(customer.milk ?: "")
-                    row.createCell(9).setCellValue(customer.bankName ?: "")
-                    row.createCell(10).setCellValue(customer.ifscCode ?: "")
-                    row.createCell(11).setCellValue(customer.accountNumber ?: "")
-                    row.createCell(12).setCellValue(customer.branch ?: "")
-                    row.createCell(13).setCellValue(customer.status ?: "")
-                    row.createCell(14).setCellValue(customer.dateAdded ?: "")
+//                    row.createCell(5).setCellValue(customer.name ?: "")
+                    row.createCell(5).setCellValue(customer.nameEnglish ?: "")
+                    row.createCell(6).setCellValue(customer.mobile ?: "")
+                    row.createCell(7).setCellValue(customer.milk ?: "")
+                    row.createCell(8).setCellValue(customer.bankName ?: "")
+                    row.createCell(9).setCellValue(customer.ifscCode ?: "")
+                    row.createCell(10).setCellValue(customer.accountNumber ?: "")
+                    row.createCell(11).setCellValue(customer.branch ?: "")
+                    row.createCell(12).setCellValue(customer.status ?: "")
+                    row.createCell(13).setCellValue(customer.dateAdded ?: "")
                 }
 
                 // Define file path
@@ -435,6 +435,67 @@ class FarmerExcelActivity : BaseActivity() {
         try {
             val inputStream = contentResolver.openInputStream(uri)
             val workbook = WorkbookFactory.create(inputStream)
+            val sheet = workbook.getSheetAt(0)
+
+            // Clear existing data
+            list.clear()
+
+            var headerRowIndex = -1
+            // Dynamically find header
+            for (rowIndex in 0 until sheet.physicalNumberOfRows) {
+                val row = sheet.getRow(rowIndex)
+                if (row != null && getCellValue(row, 0) == "Farmer Code") {
+                    headerRowIndex = rowIndex
+                    break
+                }
+            }
+
+            if (headerRowIndex == -1) {
+                Log.e("PreviewError", "Header not found for preview")
+                workbook.close()
+                return
+            }
+
+            // Preview data from next row (same columns as parse, skip col 3)
+            for (rowIndex in (headerRowIndex + 1) until sheet.physicalNumberOfRows) {
+                val row = sheet.getRow(rowIndex)
+                if (row != null) {
+                    val code = getCellValue(row, 0)
+                    if (code.isNotEmpty() && code.matches(Regex("\\d+"))) {
+                        val rowData = listOf(
+                            code,                          // 0: Code
+                            getCellValue(row, 1),          // 1: First Name
+                            getCellValue(row, 2),          // 2: Last Name
+                            getCellValue(row, 5),          // 5: Society (Center Name, skip 3)
+                            getCellValue(row, 4),          // 4: Society Code (before society for order)
+                            getCellValue(row, 6),          // 6: Name English
+                            getCellValue(row, 7),          // 7: Mobile
+                            getCellValue(row, 8),          // 8: Milk
+                            getCellValue(row, 9),          // 9: Bank Name
+                            getCellValue(row, 10),         // 10: IFSC
+                            getCellValue(row, 11),         // 11: Account
+                            getCellValue(row, 12),         // 12: Branch
+                            getCellValue(row, 13),         // 13: Status
+                            getCellValue(row, 14)          // 14: Date Added
+                        )
+                        list.add(rowData)
+                    }
+                }
+            }
+
+            workbook.close()
+            Log.d("PreviewData", "Preview list dynamically loaded ${list.size} rows")
+            // Update adapter if needed: binding.rvImportFarmerList.adapter?.notifyDataSetChanged()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            ToastUtils.errorToast(this, "Error reading file for preview")
+        }
+    }
+
+    private fun previewExcelFile1(uri: Uri) {
+        try {
+            val inputStream = contentResolver.openInputStream(uri)
+            val workbook = WorkbookFactory.create(inputStream)
             val sheet = workbook.getSheetAt(0)  // Get the first sheet
 
             // Clear any existing data in the list
@@ -485,12 +546,48 @@ class FarmerExcelActivity : BaseActivity() {
         CoroutineScope(Dispatchers.IO).launch {
             val rows = data.map {
                 listOf(
+                    it.code ?: "",
+                    it.firstName ?: "",
+                    it.lastName ?: "",
+                    it.society ?: "",
+                    it.societyCode ?: "",
+                    it.nameEnglish ?: "",
+                    it.mobile ?: "",
+                    it.milk ?: "",
+                    it.bankName ?: "",
+                    it.ifscCode ?: "",
+                    it.accountNumber ?: "",
+                    it.branch ?: "",
+                    it.status ?: "",
+                    it.dateAdded ?: ""
+                )
+            }
+            val rowHeaders = data.mapIndexed { index, _ -> "${index + 1}" }
+
+            val columnHeaders = listOf(
+                "Code", "FirstName", "LastName", "Society", "SocietyCode",
+                "Name English", "Mobile", "Milk", "Bank Name",
+                "IFSC Code", "Account Number", "Branch", "Status", "DateAdded"
+            )
+
+            withContext(Dispatchers.Main) {
+                binding.scrollView.visibility = View.VISIBLE
+                populateTables(rows, rowHeaders.toMutableList(), columnHeaders.toMutableList())
+                showTable()
+            }
+        }
+    }
+
+    private fun generateTableFromExcelData1(data: List<FarmerExcelModel>) {
+        CoroutineScope(Dispatchers.IO).launch {
+            val rows = data.map {
+                listOf(
                     it.code,
                     it.firstName,
                     it.lastName,
                     it.society,
                     it.societyCode,
-                    it.name,
+//                    it.name,
                     it.nameEnglish,
                     it.mobile,
                     it.milk,
@@ -504,7 +601,7 @@ class FarmerExcelActivity : BaseActivity() {
             }
             val rowHeaders = data.mapIndexed { index, _ -> "${index + 1}" }
             val columnHeaders = listOf("Code","FirstName","LastName","Society","SocietyCode",
-                "Name","Name English","Mobile","Milk","Bank Name",
+                "Name English","Mobile","Milk","Bank Name",
                 "IFSC Code","Account Number","Branch","Status","DateAdded")
 
             withContext(Dispatchers.Main) {
@@ -576,7 +673,68 @@ class FarmerExcelActivity : BaseActivity() {
         val workbook = XSSFWorkbook(inputStream)
         val sheet = workbook.getSheetAt(0)
 
-        for (rowIndex in 1 until sheet.physicalNumberOfRows) {
+        var headerRowIndex = -1
+        // Dynamically find the header row where col 0 == "Farmer Code"
+        for (rowIndex in 0 until sheet.physicalNumberOfRows) {
+            val row = sheet.getRow(rowIndex)
+            if (row != null && getCellValue(row, 0) == "Farmer Code") {
+                headerRowIndex = rowIndex
+                break
+            }
+        }
+
+        if (headerRowIndex == -1) {
+            Log.e("ExcelParseError", "Header row 'Farmer Code' not found. Skipping parse.")
+            workbook.close()
+            return excelData
+        }
+
+        Log.d("ExcelParse", "Header found at row $headerRowIndex. Starting data from ${headerRowIndex + 1}")
+
+        // Parse data from next row onward
+        for (rowIndex in (headerRowIndex + 1) until sheet.physicalNumberOfRows) {
+            val row = sheet.getRow(rowIndex)
+            if (row != null) {
+                try {
+                    val code = getCellValue(row, 0)
+                    // Only parse if code is non-empty and numeric (valid data row)
+                    if (code.isNotEmpty() && code.matches(Regex("\\d+"))) {
+                        val farmer = FarmerExcelModel(
+                            code = code,
+                            firstName = getCellValue(row, 1),  // First Name
+                            lastName = getCellValue(row, 2),   // Last Name
+                            // Skip col 3: English Name (empty/not used)
+                            societyCode = getCellValue(row, 4), // Center Code
+                            society = getCellValue(row, 5),     // Center Name
+                            nameEnglish = getCellValue(row, 6), // Center English Name (maps to "Name English")
+                            mobile = getCellValue(row, 7),      // Mobile
+                            milk = getCellValue(row, 8),        // Milk
+                            bankName = getCellValue(row, 9),    // Bank Name
+                            ifscCode = getCellValue(row, 10),   // IFSC Code
+                            accountNumber = getCellValue(row, 11), // Account Number
+                            branch = getCellValue(row, 12),     // Branch
+                            status = getCellValue(row, 13),     // Status
+                            dateAdded = getCellValue(row, 14)   // Date Added (fixed: col 14)
+                        )
+                        excelData.add(farmer)
+                    }
+                } catch (e: Exception) {
+                    Log.e("ExcelParseError", "Error parsing row $rowIndex: ${e.message}")
+                }
+            }
+        }
+
+        workbook.close()
+        Log.d("ParsedData", "Dynamically parsed ${excelData.size} valid farmers starting after header")
+        return excelData
+    }
+
+    private fun parseExcelFile1(inputStream: InputStream): List<FarmerExcelModel> {
+        val excelData = mutableListOf<FarmerExcelModel>()
+        val workbook = XSSFWorkbook(inputStream)
+        val sheet = workbook.getSheetAt(0)
+
+        for (rowIndex in 0 until sheet.physicalNumberOfRows) {
             val row = sheet.getRow(rowIndex)
             if (row != null) {
                 try {
@@ -586,20 +744,20 @@ class FarmerExcelActivity : BaseActivity() {
                         lastName = getCellValue(row,2),
                         society = getCellValue(row,3),
                         societyCode = getCellValue(row,4),
-                        name = getCellValue(row, 5),
-                        nameEnglish = getCellValue(row, 6),
-                        mobile = getCellValue(row, 7),
-                        milk = getCellValue(row, 8),
-                        bankName = getCellValue(row, 9),
-                        ifscCode = getCellValue(row, 10),
-                        accountNumber = getCellValue(row, 11),
-                        branch = getCellValue(row, 12),
-                        status = getCellValue(row,13),
-                        dateAdded = getCellValue(row,14)
+//                        name = getCellValue(row, 5),
+                        nameEnglish = getCellValue(row, 5),
+                        mobile = getCellValue(row, 6),
+                        milk = getCellValue(row, 7),
+                        bankName = getCellValue(row, 8),
+                        ifscCode = getCellValue(row, 9),
+                        accountNumber = getCellValue(row, 10),
+                        branch = getCellValue(row, 11),
+                        status = getCellValue(row,12),
+                        dateAdded = getCellValue(row,13)
                     )
 
                     // Add only if there is at least one non-empty field
-                    if (farmer.code.isNotEmpty() || farmer.name.isNotEmpty()) {
+                    if (farmer.code.isNotEmpty()) {
                         excelData.add(farmer)
                     }
                 } catch (e: Exception) {
@@ -629,7 +787,7 @@ class FarmerExcelActivity : BaseActivity() {
             val tableDataLists = excelData.map { entry ->
                 TableFarmerModel(
                     entry.code,
-                    entry.name,
+//                    entry.name,
                     entry.firstName,
                     entry.lastName,
                     entry.societyCode,

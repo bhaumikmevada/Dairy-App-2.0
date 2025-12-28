@@ -23,7 +23,7 @@ data class FarmerExcelModel(
 //    var Branch : String,
 
     val code : String,
-    val name : String,
+//    val name : String,
     val firstName : String,
     val lastName : String,
     val societyCode : String,

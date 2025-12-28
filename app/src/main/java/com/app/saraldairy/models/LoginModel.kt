@@ -8,7 +8,7 @@ data class LoginModel(
 ){
     data class Data(
         val accessSocieties: List<AccessSociety>,
-        val collectionDataAccess: CollectionDataAcces,
+        val collectionDataAccess: CollectionDataAccess,
         val `data`: List<DataX>,
         val userRights: List<UserRight>,
         val menu : List<Menu>
@@ -36,14 +36,15 @@ data class LoginModel(
             val SubscriptionMessage: String,
             val TermsCondition: String,
             val UserId: Int,
-            val UserName: String
+            val UserName: String,
+            val IsOTPVerified : String
         )
 
         data class UserRight(
             val ModuleRights: String
         )
 
-        data class CollectionDataAcces(
+        data class CollectionDataAccess(
             val AccessId: Int,
             val DataAccess: String,
             val FromDate: String,

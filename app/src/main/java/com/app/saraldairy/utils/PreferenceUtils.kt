@@ -16,6 +16,7 @@ import com.app.saraldairy.utils.AppConstants.Companion.PREF_COMPANY_ADDRESS2
 import com.app.saraldairy.utils.AppConstants.Companion.PREF_COMPANY_ID
 import com.app.saraldairy.utils.AppConstants.Companion.PREF_COMPANY_NAME
 import com.app.saraldairy.utils.AppConstants.Companion.PREF_FIRST_NAME
+import com.app.saraldairy.utils.AppConstants.Companion.PREF_IS_OTP_VERIFIED
 import com.app.saraldairy.utils.AppConstants.Companion.PREF_IS_SUPER_ADMIN
 import com.app.saraldairy.utils.AppConstants.Companion.PREF_LAST_NAME
 import com.app.saraldairy.utils.AppConstants.Companion.PREF_MCC_ID
@@ -89,44 +90,48 @@ class PreferenceUtils {
         }
 
         fun saveLoginInfo(loginModel: LoginModel){
-            saveString(PREF_AUTH_TOKEN,loginModel.token.toString())
-            saveString(PREF_USER_ID,loginModel.data.data[0].UserId.toString())
-            saveString(PREF_USER_NAME,loginModel.data.data[0].UserName.toString())
-            saveString(PREF_USER_NAME,loginModel.data.data[0].UserName.toString())
-            saveString(PREF_FIRST_NAME,loginModel.data.data[0].FirtstName.toString())
-            saveString(PREF_LAST_NAME,loginModel.data.data[0].LastName.toString())
-            saveString(PREF_ABOUT_US_URL,loginModel.data.data[0].AboutUs.toString())
-            saveString(PREF_TERMS_CONDITION_URL,loginModel.data.data[0].TermsCondition.toString())
-            saveString(PREF_POLICY_URL,loginModel.data.data[0].Policy.toString())
-            saveString(PREF_REFUND_URL,loginModel.data.data[0].Refund.toString())
-            saveString(PREF_SHIPPING_URL,loginModel.data.data[0].Shipping.toString())
-            saveString(PREF_SUBSCRIPTION_END_DATE,loginModel.data.data[0].SubscriptionEndDate.toString())
-            saveString(PREF_STATE_ID,loginModel.data.data[0].StateId.toString())
-            saveString(PREF_STATE_NAME,loginModel.data.data[0].State.toString())
-            saveString(PREF_CENTER_ID,loginModel.data.data[0].CenterId.toString())
-            saveString(PREF_CENTER_NAME,loginModel.data.data[0].Center.toString())
-            saveString(PREF_COMPANY_ID,loginModel.data.data[0].CompanyId.toString())
-            saveString(PREF_COMPANY_NAME,loginModel.data.data[0].Company.toString())
-            saveString(PREF_COMPANY_ADDRESS,loginModel.data.data[0].CompanyAddress.toString())
-            saveString(PREF_COMPANY_ADDRESS2,loginModel.data.data[0].CompanyAddress2.toString())
-            saveString(PREF_SD_ID,loginModel.data.data[0].SDId.toString())
-            saveString(PREF_IS_SUPER_ADMIN,loginModel.data.data[0].IsSuperAdmin.toString())
-            saveString(PREF_MCC_ID,loginModel.data.data[0].MCCId.toString())
-            saveString(PREF_PLANT_ID,loginModel.data.data[0].PlantId.toString())
-            saveString(PREF_SUBSCRIPTION_MESSAGE,loginModel.data.data[0].SubscriptionMessage.toString())
+            try {
+                saveString(PREF_AUTH_TOKEN,loginModel.token.toString())
+                saveString(PREF_USER_ID,loginModel.data.data[0].UserId.toString())
+                saveString(PREF_USER_NAME,loginModel.data.data[0].UserName.toString())
+                saveString(PREF_USER_NAME,loginModel.data.data[0].UserName.toString())
+                saveString(PREF_FIRST_NAME,loginModel.data.data[0].FirtstName.toString())
+                saveString(PREF_LAST_NAME,loginModel.data.data[0].LastName.toString())
+                saveString(PREF_ABOUT_US_URL,loginModel.data.data[0].AboutUs.toString())
+                saveString(PREF_TERMS_CONDITION_URL,loginModel.data.data[0].TermsCondition.toString())
+                saveString(PREF_POLICY_URL,loginModel.data.data[0].Policy.toString())
+                saveString(PREF_REFUND_URL,loginModel.data.data[0].Refund.toString())
+                saveString(PREF_SHIPPING_URL,loginModel.data.data[0].Shipping.toString())
+                saveString(PREF_SUBSCRIPTION_END_DATE,loginModel.data.data[0].SubscriptionEndDate.toString())
+                saveString(PREF_STATE_ID,loginModel.data.data[0].StateId.toString())
+                saveString(PREF_STATE_NAME,loginModel.data.data[0].State.toString())
+                saveString(PREF_CENTER_ID,loginModel.data.data[0].CenterId.toString())
+                saveString(PREF_CENTER_NAME,loginModel.data.data[0].Center.toString())
+                saveString(PREF_COMPANY_ID,loginModel.data.data[0].CompanyId.toString())
+                saveString(PREF_COMPANY_NAME,loginModel.data.data[0].Company.toString())
+                saveString(PREF_COMPANY_ADDRESS,loginModel.data.data[0].CompanyAddress.toString())
+                saveString(PREF_COMPANY_ADDRESS2,loginModel.data.data[0].CompanyAddress2.toString())
+                saveString(PREF_SD_ID,loginModel.data.data[0].SDId.toString())
+                saveString(PREF_IS_SUPER_ADMIN,loginModel.data.data[0].IsSuperAdmin.toString())
+                saveString(PREF_MCC_ID,loginModel.data.data[0].MCCId.toString())
+                saveString(PREF_PLANT_ID,loginModel.data.data[0].PlantId.toString())
+                saveString(PREF_SUBSCRIPTION_MESSAGE,loginModel.data.data[0].SubscriptionMessage.toString())
+                saveString(PREF_IS_OTP_VERIFIED,loginModel.data.data[0].IsOTPVerified.toString())
 
-            if(loginModel.data.userRights.isNotEmpty()){
-                val userRightsJson = Gson().toJson(loginModel.data.userRights)
-                saveString(PREF_USER_RIGHTS_ARRAY,userRightsJson)
+                if(loginModel.data.userRights.isNotEmpty()){
+                    val userRightsJson = Gson().toJson(loginModel.data.userRights)
+                    saveString(PREF_USER_RIGHTS_ARRAY,userRightsJson)
+                }
+                if(loginModel.data.accessSocieties.isNotEmpty()){
+                    val centerListJson = Gson().toJson(loginModel.data.accessSocieties)
+                    saveString(PREF_CENTER_LIST_ARRAY,centerListJson)
+                }
+                if(loginModel.data.collectionDataAccess != null){
+                    saveString(PREF_COLLECTION_DATA_ACCESS,loginModel.data.collectionDataAccess.DataAccess)
+                }
+            }catch (e : Exception){
+                Log.d("TAG", "saveLoginInfoPref Ex : ${e.message}")
             }
-            if(loginModel.data.accessSocieties.isNotEmpty()){
-                val centerListJson = Gson().toJson(loginModel.data.accessSocieties)
-                saveString(PREF_CENTER_LIST_ARRAY,centerListJson)
-            }
-            if(loginModel.data.collectionDataAccess != null){
-                saveString(PREF_COLLECTION_DATA_ACCESS,loginModel.data.collectionDataAccess.DataAccess)
-            }
-
         }
 
         fun saveRegisterInfo(societyName:String,societyCode:String,firstName:String,lastName:String,mobileNo:String,password:String){

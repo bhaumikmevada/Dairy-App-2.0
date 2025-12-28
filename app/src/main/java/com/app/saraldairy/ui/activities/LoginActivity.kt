@@ -11,6 +11,7 @@ import android.location.Location
 import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
+import android.preference.Preference
 import android.provider.Settings
 import android.text.Spannable
 import android.text.SpannableString
@@ -47,6 +48,7 @@ import com.app.saraldairy.services.MyFirebaseMessagingService.Companion.TAG
 import com.app.saraldairy.ui.adapters.CenterUsersAdapter
 import com.app.saraldairy.utils.AlertDialogListener
 import com.app.saraldairy.utils.AppConstants
+import com.app.saraldairy.utils.AppConstants.Companion.PREF_USER_NAME
 import com.app.saraldairy.utils.CommonUtils
 import com.app.saraldairy.utils.PreferenceUtils
 import com.app.saraldairy.utils.ToastUtils
@@ -527,8 +529,15 @@ class LoginActivity : BaseActivity() {
 
                         withContext(Dispatchers.Main){
                             CommonUtils.hideLoadingDialog()
-                            startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
-                            finish()
+                            if(PreferenceUtils.getString(AppConstants.PREF_IS_OTP_VERIFIED) == "TRUE"){
+                                startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
+                                finish()
+                            }else{
+                                startActivity(Intent(this@LoginActivity, OTPActivity::class.java)
+                                    .putExtra("type","login")
+                                    .putExtra("mobile",PreferenceUtils.getString(PREF_USER_NAME)))
+
+                            }
                         }
 
 
@@ -554,18 +563,22 @@ class LoginActivity : BaseActivity() {
                     CoroutineScope(Dispatchers.IO).launch {
 
                         if(it.data.userRights.isNotEmpty()){
-                            DairyApp.appDatabase.menuRightDao().deleteAllMenuRights()
+                            try {
+                                DairyApp.appDatabase.menuRightDao().deleteAllMenuRights()
 
-                            it.data.menu.map { e->
-                                DairyApp.appDatabase.menuRightDao().insertMenuRights(
-                                    MenuRightEntity(
-                                        MenuId = e.MenuId.toString(),
-                                        Menu = e.Menu.toString(),
-                                        ModuleRights = e.ModuleRights.toString(),
-                                        Abbreviation = e.Abbreviation,
-                                        IsPermission = e.IsPermission.toString()
+                                it.data.menu.map { e->
+                                    DairyApp.appDatabase.menuRightDao().insertMenuRights(
+                                        MenuRightEntity(
+                                            MenuId = e.MenuId.toString(),
+                                            Menu = e.Menu.toString(),
+                                            ModuleRights = e.ModuleRights.toString(),
+                                            Abbreviation = e.Abbreviation,
+                                            IsPermission = e.IsPermission.toString()
+                                        )
                                     )
-                                )
+                                }
+                            }catch (e : Exception){
+                                Log.d(TAG, "observeLoginApi Exception : ${e.message}")
                             }
                         }
 
@@ -738,8 +751,16 @@ class LoginActivity : BaseActivity() {
 
                             withContext(Dispatchers.Main){
                                 CommonUtils.hideLoadingDialog()
-                                startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
-                                finish()
+                                if(PreferenceUtils.getString(AppConstants.PREF_IS_OTP_VERIFIED) == "TRUE"){
+                                    startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
+                                    finish()
+                                }else{
+                                    startActivity(Intent(this@LoginActivity, OTPActivity::class.java)
+                                        .putExtra("type","login")
+                                        .putExtra("mobile",PreferenceUtils.getString(PREF_USER_NAME)))
+
+                                }
+
                             }
 
                         }

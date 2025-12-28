@@ -12,7 +12,7 @@ data class TableFarmerModel(
 //    var bank_account : String,
 //    var bank_ifsc : String,
     val code : String,
-    val name : String,
+//    val name : String,
     val firstName : String,
     val lastName : String,
     val societyCode : String,

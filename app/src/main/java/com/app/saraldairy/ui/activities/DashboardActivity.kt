@@ -76,23 +76,27 @@ class DashboardActivity : BaseActivity() {
 
         if(json.isNotEmpty()){
             Log.d("TAG", "addDashboardList json : $json")
-            val type = object : TypeToken<List<LoginModel.Data.UserRight>>() {}.type
-            val list: ArrayList<LoginModel.Data.UserRight> = Gson().fromJson(json, type)
-            list.forEach { right ->
-                val title = right.ModuleRights
-                if (!title.isNullOrEmpty()) {
-                    val icon = getDrawableForTitle(title)
-                    listDashboard.add(DashboardModel(icon, title))
+            try {
+                val type = object : TypeToken<List<LoginModel.Data.UserRight>>() {}.type
+                val list: ArrayList<LoginModel.Data.UserRight> = Gson().fromJson(json, type)
+                list.forEach { right ->
+                    val title = right.ModuleRights
+                    if (!title.isNullOrEmpty()) {
+                        val icon = getDrawableForTitle(title)
+                        listDashboard.add(DashboardModel(icon, title))
+                    }
                 }
+
+                binding.rvDashboard.visibility = View.VISIBLE
+                binding.tvNotAccess.visibility = View.GONE
+                val layoutManager = StaggeredGridLayoutManager(3, StaggeredGridLayoutManager.VERTICAL)
+                binding.rvDashboard.layoutManager = layoutManager
+                binding.rvDashboard.adapter = DashboardAdapter(this, listDashboard)
+                binding.rvDashboard.smoothScrollToPosition(listDashboard.size - 1)
+
+            }catch (e : Exception){
+                Log.d(TAG, "addDashboardList Exception : ${e.message}")
             }
-
-            binding.rvDashboard.visibility = View.VISIBLE
-            binding.tvNotAccess.visibility = View.GONE
-            val layoutManager = StaggeredGridLayoutManager(3, StaggeredGridLayoutManager.VERTICAL)
-            binding.rvDashboard.layoutManager = layoutManager
-            binding.rvDashboard.adapter = DashboardAdapter(this, listDashboard)
-            binding.rvDashboard.smoothScrollToPosition(listDashboard.size - 1)
-
         }else{
             binding.rvDashboard.visibility = View.GONE
             binding.tvNotAccess.visibility = View.VISIBLE
@@ -136,15 +140,23 @@ class DashboardActivity : BaseActivity() {
 
         if(json.isNotEmpty()) {
 
-            Log.d("TAG", "centerList json : $json")
-            val types = object : TypeToken<List<LoginModel.Data.AccessSociety>>() {}.type
-            val list: ArrayList<LoginModel.Data.AccessSociety> = Gson().fromJson(json, types)
+            try {
+                binding.ivDropDown.visibility = View.VISIBLE
+                Log.d("TAG", "centerList json : $json")
+                val types = object : TypeToken<List<LoginModel.Data.AccessSociety>>() {}.type
+                val list: ArrayList<LoginModel.Data.AccessSociety> = Gson().fromJson(json, types)
 
-            list.map { e ->
+                list.map { e ->
 
-                if (e.SocietyId.toString() == PreferenceUtils.getString(PREF_SD_ID)) {
-                    binding.tvDairyName.text = e.Society
+                    if (e.SocietyId.toString() == PreferenceUtils.getString(PREF_SD_ID)) {
+                        binding.tvDairyName.text = e.Society
+                    }
                 }
+            }catch (e : Exception){
+                binding.ivDropDown.visibility = View.GONE
+                Log.d(TAG, "initView Exception : ${e.message}")
+                binding.tvDairyName.text = PreferenceUtils.getString(PREF_COMPANY_NAME)
+
             }
         }else{
             binding.tvDairyName.text = PreferenceUtils.getString(PREF_COMPANY_NAME)

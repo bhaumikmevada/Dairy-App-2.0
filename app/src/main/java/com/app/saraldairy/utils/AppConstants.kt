@@ -162,6 +162,7 @@ class AppConstants {
         const val PREF_USER_RIGHTS_ARRAY = "pref_user_rights_array"
         const val PREF_CENTER_LIST_ARRAY = "pref_center_list_array"
         const val PREF_COLLECTION_DATA_ACCESS = "pref_collection_data_access"
+        const val PREF_IS_OTP_VERIFIED = "pref_is_otp_verified"
 
         const val PREF_ANALYZER_FORMAT_SELECTED = "pref_analyzer_format_selected"
         const val PREF_SELECTED_FARMER = "pref_selected_farmer"

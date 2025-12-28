@@ -19,14 +19,20 @@ class MainActivity : AppCompatActivity() {
 
         Handler(Looper.getMainLooper()).postDelayed({
 
-            if(PreferenceUtils.getString(AppConstants.PREF_USER_ID).isNotEmpty()){
-                startActivity(Intent(this,DashboardActivity::class.java))
-                finish()
+            if(PreferenceUtils.getString(AppConstants.PREF_IS_OTP_VERIFIED) == "TRUE"){
+                if(PreferenceUtils.getString(AppConstants.PREF_USER_ID).isNotEmpty()){
+                    startActivity(Intent(this,DashboardActivity::class.java))
+                    finish()
+                }else{
+                    startActivity(Intent(this,LoginActivity::class.java))
+//                startActivity(Intent(this,DairyCenterDetailActivity::class.java))
+                    finish()
+                }
             }else{
                 startActivity(Intent(this,LoginActivity::class.java))
-//                startActivity(Intent(this,DairyCenterDetailActivity::class.java))
                 finish()
             }
+
 
         }, 2000)
 

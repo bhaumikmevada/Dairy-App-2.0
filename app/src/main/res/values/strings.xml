@@ -121,7 +121,8 @@
     <string name="add_deduction">Add Deduction</string>
     <string name="advance_deduction">Advance</string>
     <string name="click_to_select">Click To Select</string>
-    <string name="select_effective_date">Select Effective Date</string>
+<!--    <string name="select_effective_date">Select Effective Date</string>-->
+    <string name="select_effective_date">Select Rate Chart</string>
     <string name="billing_info">Billing Info</string>
     <string name="edit_details">Edit Details</string>
     <string name="name">Name</string>

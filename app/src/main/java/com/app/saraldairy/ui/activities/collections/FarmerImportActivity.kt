@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.provider.Telephony.Mms.Rate
 import android.util.Log
 import android.view.Gravity
 import android.view.View
@@ -13,25 +12,13 @@ import android.view.ViewGroup
 import android.widget.PopupMenu
 import android.widget.TableRow
 import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.app.saraldairy.R
 import com.app.saraldairy.databinding.ActivityFarmerImportBinding
 import com.app.saraldairy.databinding.LayoutTableCellBinding
 import com.app.saraldairy.ui.activities.BaseActivity
 import com.app.saraldairy.ui.activities.collections.model.ImportFarmerCollections
 import com.app.saraldairy.ui.activities.collections.model.RequestImportCollectionFarmer
-import com.app.saraldairy.ui.activities.farmers.model.FarmerExcelModel
-import com.app.saraldairy.ui.activities.farmers.model.ImportFarmerDetail
-import com.app.saraldairy.ui.activities.farmers.model.ImportFarmerModel
-import com.app.saraldairy.ui.activities.farmers.model.RequestImportFarmerModel
-import com.app.saraldairy.ui.activities.farmers.model.TableFarmerModel
-import com.app.saraldairy.ui.adapters.ExcelPreviewAdapter
-import com.app.saraldairy.ui.adapters.FarmerImportListAdapter
 import com.app.saraldairy.ui.libraries.fixedHeaderTableLayout.FixedHeaderSubTableLayout
 import com.app.saraldairy.ui.libraries.fixedHeaderTableLayout.FixedHeaderTableLayout
 import com.app.saraldairy.ui.libraries.fixedHeaderTableLayout.FixedHeaderTableRow
@@ -47,7 +34,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
-import org.apache.xmlbeans.impl.xb.ltgfmt.Code
 import java.io.InputStream
 
 class FarmerImportActivity : BaseActivity() {
@@ -309,7 +295,7 @@ class FarmerImportActivity : BaseActivity() {
                         CLR = getCellValue(row, 8),
                         Rate = getCellValue(row, 9),
                         Amount = getCellValue(row, 10),
-                        Pouring = getCellValue(row, 11),
+                        Pouring = getCellValue1(row, 11),
                     )
 
                     // Add only if there is at least one non-empty field
@@ -325,6 +311,19 @@ class FarmerImportActivity : BaseActivity() {
     }
 
     private fun getCellValue(row: org.apache.poi.ss.usermodel.Row, index: Int): String {
+        val cell = row.getCell(index)
+        return when {
+            cell == null -> ""  // Return empty if cell is null
+            cell.cellType == org.apache.poi.ss.usermodel.CellType.STRING -> cell.stringCellValue.trim()
+            cell.cellType == org.apache.poi.ss.usermodel.CellType.NUMERIC -> {
+                cell.numericCellValue.toDouble().toString()
+            }
+            cell.cellType == org.apache.poi.ss.usermodel.CellType.BOOLEAN -> cell.booleanCellValue.toString()
+            else -> cell.toString().trim()  // Fallback for unknown types
+        }
+    }
+
+    private fun getCellValue1(row: org.apache.poi.ss.usermodel.Row, index: Int): String {
         val cell = row.getCell(index)
         return when {
             cell == null -> ""  // Return empty if cell is null
