@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/rounded_white_border"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center">
+
+
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminateTint="@color/primary"
+        android:gravity="center" />
+
+    <com.app.saraldairy.ui.customviews.TextViewMedium
+        android:id="@+id/tvProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Uploading 0 / 0 records..."
+        android:textSize="16sp"
+        android:layout_marginTop="5dp"
+        android:textColor="@android:color/black"
+        android:gravity="center"
+        android:textStyle="bold" />
+
+</LinearLayout>

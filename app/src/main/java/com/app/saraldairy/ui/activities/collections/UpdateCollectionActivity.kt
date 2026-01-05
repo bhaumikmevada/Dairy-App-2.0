@@ -43,6 +43,7 @@ import com.app.saraldairy.database.entities.master.FarmerMasterEntity
 import com.app.saraldairy.database.hasMatchingSettings
 import com.app.saraldairy.databinding.ActivityUpdateCollectionBinding
 import com.app.saraldairy.models.GetAllFarmerModel
+import com.app.saraldairy.models.MinMaxFatSNF
 import com.app.saraldairy.ui.activities.BaseActivity
 import com.app.saraldairy.ui.activities.collections.model.CollectionAdjustmentModel
 import com.app.saraldairy.ui.activities.collections.model.CollectionRateDownloadModel
@@ -111,6 +112,12 @@ class UpdateCollectionActivity : BaseActivity() {
 
     private var totalAmount = 0.0
     private var totalWeight = 0.0
+
+    // NEW: Simple vars for FAT/SNF validation (computed from RateDetails list)
+    private var minFat: Double? = null
+    private var maxFat: Double? = null
+    private var minSNF: Double? = null
+    private var maxSNF: Double? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -2905,6 +2912,10 @@ class UpdateCollectionActivity : BaseActivity() {
 
                     if (s == null) return
 
+                    if (paramsType == "FAT" || paramsType == "SNF") {
+                        validateFatSNFRange()
+                    }
+
                     val text = s.toString()
 
                     if (isUserEditing) return
@@ -2955,6 +2966,8 @@ class UpdateCollectionActivity : BaseActivity() {
 
                     isUserEditing = false
 
+                }else{
+                    clearFatSNFErrors()
                 }
             }
         }
@@ -2963,8 +2976,11 @@ class UpdateCollectionActivity : BaseActivity() {
 
         override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
             debounce {
-
+                if (paramsType == "FAT" || paramsType == "SNF") {
+                    validateFatSNFRange()
+                }
                 updateRateIfPossible()
+
             }
         }
     }
@@ -2975,6 +2991,75 @@ class UpdateCollectionActivity : BaseActivity() {
             delay(debouncePeriod)
             func()
         }
+    }
+
+    // UPDATED: Validate FAT and SNF, collect errors in single TextView
+    private fun validateFatSNFRange() {
+        // Skip if no min/max computed (e.g., no rates loaded)
+        if (minFat == null || maxFat == null || minSNF == null || maxSNF == null) {
+            binding.tvFatError.visibility = View.GONE
+            binding.tvFatError.text = ""
+            return
+        }
+
+        val fatText = binding.etFat.text.toString().trim()
+        val snfText = binding.etSNF.text.toString().trim()
+        val errorList = mutableListOf<String>()
+
+        // Validate FAT
+        if (fatText.isNotEmpty()) {
+            val fatValue = fatText.toDoubleOrNull()
+            if (fatValue != null) {
+                if (fatValue < minFat!!) {
+                    errorList.add("FAT is too low. Try ${String.format("%.1f", minFat)} or higher.")
+                    // Optional: Set red border on field
+//                    binding.tlFat.error = "Invalid FAT (too low)"
+                } else if (fatValue > maxFat!!) {
+                    errorList.add("FAT is too high. Try ${String.format("%.1f", maxFat)} or lower.")
+                    // Optional: Set red border on field
+//                    binding.tlFat.error = "Invalid FAT (too high)"
+                } else {
+                    binding.tlFat.error = null  // Clear if valid
+                }
+            }
+        } else {
+            binding.tlFat.error = null
+        }
+
+        // Validate SNF
+        if (snfText.isNotEmpty()) {
+            val snfValue = snfText.toDoubleOrNull()
+            if (snfValue != null) {
+                if (snfValue < minSNF!!) {
+                    errorList.add("SNF is too low. Try ${String.format("%.1f", minSNF)} or higher.")
+                    // Optional: Set red border on field
+//                    binding.tlSNF.error = "Invalid SNF (too low)"
+                } else if (snfValue > maxSNF!!) {
+                    errorList.add("SNF is too high. Try ${String.format("%.1f", maxSNF)} or lower.")
+                    // Optional: Set red border on field
+//                    binding.tlSNF.error = "Invalid SNF (too high)"
+                } else {
+                    binding.tlSNF.error = null  // Clear if valid
+                }
+            }
+        } else {
+            binding.tlSNF.error = null
+        }
+
+        // NEW: Display combined errors in single TextView
+        if (errorList.isNotEmpty()) {
+            binding.tvFatError.text = errorList.joinToString("\n")  // Bullet points, one per line
+            binding.tvFatError.visibility = View.VISIBLE
+        } else {
+            clearFatSNFErrors()  // Clear per-field if using
+            binding.tvFatError.visibility = View.GONE
+            binding.tvFatError.text = ""
+        }
+    }
+
+    private fun clearFatSNFErrors() {
+        binding.tvFatError.visibility = View.GONE
+        binding.tvFatError.text = ""
     }
 
     fun formatNumber(value: String): String {
@@ -3040,6 +3125,7 @@ class UpdateCollectionActivity : BaseActivity() {
         }
     }
 
+
     private suspend fun ensureRateMapping() {
         if (rateMappingEntity == null) {
             rateMappingEntity = DairyApp.appDatabase.rateMappingDao().findRateMapping(
@@ -3053,6 +3139,25 @@ class UpdateCollectionActivity : BaseActivity() {
                 collectionShift = PreferenceUtils.getString(PREF_SHIFT_TYPE)
             )
         }
+
+        if (rateMappingEntity != null && minFat == null) {  // Use minFat as sentinel (any var works)
+            val rateDetailsList = DairyApp.appDatabase.rateDetailsDao().getAllRateDetailsForType(rateMappingEntity!!.rateTypeId)
+
+            if (rateDetailsList.isNotEmpty()) {
+                // Loop to compute min/max (handles String.toDouble() safely)
+                minFat = rateDetailsList.mapNotNull { it.fat.toDoubleOrNull() }.minOrNull()
+                maxFat = rateDetailsList.mapNotNull { it.fat.toDoubleOrNull() }.maxOrNull()
+                minSNF = rateDetailsList.mapNotNull { it.snf.toDoubleOrNull() }.minOrNull()
+                maxSNF = rateDetailsList.mapNotNull { it.snf.toDoubleOrNull() }.maxOrNull()
+
+                Timber.d("UpdateCollection", "Computed Min/Max for rateTypeId ${rateMappingEntity!!.rateTypeId}: " +
+                        "Fat [${minFat} - ${maxFat}], SNF [${minSNF} - ${maxSNF}]")
+            } else {
+                Timber.w("UpdateCollection", "No rate details found for rateTypeId ${rateMappingEntity!!.rateTypeId}")
+                // minFat etc. remain null, validation skips
+            }
+        }
+
     }
 
 //    private suspend fun fetchRateCLR(fat: String, clr: String): RateDetailsEntity? {

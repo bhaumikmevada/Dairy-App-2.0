@@ -109,7 +109,7 @@ class CollectionViewModel @Inject constructor(private var mainRepository: MainRe
     }
 
     fun importFarmerCollection(context:AppCompatActivity,requestImportFarmerModel: RequestImportCollectionFarmer){
-        apiController.executeApiCall(context,viewModelScope,_importFarmerCollectionList){
+        apiController.executeApiCall(context,viewModelScope,_importFarmerCollectionList,isLoading = false){
             mainRepository.importFarmerCollection(requestImportFarmerModel)
         }
     }

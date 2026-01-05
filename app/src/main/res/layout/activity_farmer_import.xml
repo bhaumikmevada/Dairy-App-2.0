@@ -72,6 +72,7 @@
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:visibility="gone"
             android:layout_weight="1">
 
             <com.app.saraldairy.ui.libraries.fixedHeaderTableLayout.FixedHeaderTableLayout
@@ -93,6 +94,9 @@
             android:visibility="gone"
             android:indeterminateTint="@color/primary"
             android:gravity="center" />
+
+
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

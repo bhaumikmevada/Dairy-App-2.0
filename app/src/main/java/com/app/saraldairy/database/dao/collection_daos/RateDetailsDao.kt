@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import com.app.saraldairy.database.entities.collection_entities.RateDetailsEntity
+import com.app.saraldairy.models.MinMaxFatSNF
 
 @Dao
 interface RateDetailsDao {
@@ -34,6 +35,14 @@ interface RateDetailsDao {
         cattelType: String,
         collectionShift: String
     ): RateDetailsEntity?
+
+    @Query("SELECT * FROM RateDetailsEntity WHERE rateTypeId = :rateTypeId AND IsDelete = '0'")
+    suspend fun getAllRateDetailsForType(rateTypeId: String): List<RateDetailsEntity>
+
+//    @Query("""Select Min(Fat)MinFat,Max(FAT)MaxFat,
+//    Min(SNF)MinSNF,Max(SNF) MaxSNF
+//    from RateDetailsEntity  Where rateTypeId = :rateTypeId""")
+//    fun getMinMaxFatSNF(rateTypeId : String) : MinMaxFatSNF?
 
 //    @Query("""SELECT * FROM RateDetailsEntity WHERE rateTypeId = :rateCode
 //        AND fat = :fat

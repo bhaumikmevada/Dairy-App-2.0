@@ -129,7 +129,7 @@ open class BaseActivity : AppCompatActivity(){
             }
 
         }else{
-            PreferenceUtils.removeKey(PREF_CATEL_TYPE)
+           // PreferenceUtils.removeKey(PREF_CATEL_TYPE)
             view.setBackgroundResource(R.drawable.border_filter_unselect)
             textView.setTextColor(getColor(R.color.textColor))
         }
@@ -158,7 +158,7 @@ open class BaseActivity : AppCompatActivity(){
             }
 
         }else{
-            PreferenceUtils.removeKey(PREF_SHIFT_TYPE)
+          //  PreferenceUtils.removeKey(PREF_SHIFT_TYPE)
             view.setBackgroundResource(R.drawable.border_filter_unselect)
             textView.setTextColor(getColor(R.color.textColor))
         }

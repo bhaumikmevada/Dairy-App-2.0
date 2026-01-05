@@ -55,6 +55,8 @@ class ApiController @Inject constructor(){
                         }
                     })
                     Timber.d("ApiController","status 401 : ${response.message()}")
+                }else{
+                    liveData.postValue(response.body())
                 }
 
             }catch (exception : Exception){

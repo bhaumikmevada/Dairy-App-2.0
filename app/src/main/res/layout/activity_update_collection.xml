@@ -442,6 +442,16 @@
                 </LinearLayout>
 
                 <com.app.saraldairy.ui.customviews.TextViewRegular
+                    android:id="@+id/tvFatError"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:textColor="@color/colorRed"
+                    />
+
+                <com.app.saraldairy.ui.customviews.TextViewRegular
                     android:id="@+id/tvZeroTare"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
