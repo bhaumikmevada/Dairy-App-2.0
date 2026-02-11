@@ -74,6 +74,7 @@ class AppConstants {
         const val RATE_RECALCULATION_URL = "Rate/RateReCalculation"
         const val DATE_WISE_REPORT_CENTER_URL = "DateWise/DateWiseReport"
         const val RATE_MAPPING_URL = "Rate/RateMapping"
+        const val GET_REPORT_PDF_URL = "Report/GetReportURL"
 
         const val SETTING_TYPE = "setting_type"
         const val SETTING_SMS = "setting_sms"

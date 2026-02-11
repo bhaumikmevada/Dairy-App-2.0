@@ -10,6 +10,7 @@ import com.app.saraldairy.ui.activities.reports.collections.model.DateCenterRepo
 import com.app.saraldairy.ui.activities.reports.collections.model.DateWiseReportModel
 import com.app.saraldairy.ui.activities.reports.collections.model.DayWiseReportModel
 import com.app.saraldairy.ui.activities.reports.collections.model.FarmerWiseReportModel
+import com.app.saraldairy.ui.activities.reports.collections.model.GetReportURLModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
@@ -32,6 +33,15 @@ class ReportViewModel @Inject constructor(val mainRepository: MainRepository,
 
     private val _dateCenterReportList : MutableLiveData<DateCenterReportModel> = MutableLiveData()
     val dateCenterReportList : MutableLiveData<DateCenterReportModel> get() = _dateCenterReportList
+
+    private val _getReportPdfList : MutableLiveData<GetReportURLModel> = MutableLiveData()
+    val getReportPdfList : MutableLiveData<GetReportURLModel> get() = _getReportPdfList
+
+    fun getReportPdf(activity : AppCompatActivity,map: Map<String,String>){
+        apiController.executeApiCall(activity,viewModelScope,getReportPdfList){
+            mainRepository.getReportPdf(map)
+        }
+    }
 
     fun dateCenterReportList(activity : AppCompatActivity,map: Map<String,String>){
         apiController.executeApiCall(activity,viewModelScope,dateCenterReportList){

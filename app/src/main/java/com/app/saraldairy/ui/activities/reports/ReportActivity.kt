@@ -9,6 +9,7 @@ import com.app.saraldairy.ui.activities.reports.collections.CollectionCenterWise
 import com.app.saraldairy.ui.activities.reports.collections.CollectionDateWiseReportActivity
 import com.app.saraldairy.ui.activities.reports.collections.CollectionFarmerWiseReportActivity
 import com.app.saraldairy.ui.activities.reports.collections.DateCenterReportActivity
+import com.app.saraldairy.ui.activities.reports.collections.ShiftReportActivity
 import com.app.saraldairy.ui.activities.reports.masters.CenterListActivity
 import com.app.saraldairy.ui.activities.reports.masters.FarmerListReportActivity
 import com.app.saraldairy.utils.AppConstants
@@ -35,6 +36,10 @@ class ReportActivity : BaseActivity() {
     private fun setListeners(){
         binding.layoutToolbar.ivBack.setOnClickListener {
             finish()
+        }
+
+        binding.tvShiftReport.setOnClickListener {
+            startActivity(Intent(this,ShiftReportActivity::class.java))
         }
 
         binding.tvCollectionDateWise.setOnClickListener {

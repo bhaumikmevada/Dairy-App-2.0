@@ -80,5 +80,6 @@ class MainRepository @Inject constructor(val apiInterface: ApiInterface)  {
     suspend fun rateReCalculation(map: Map<String, String>) = apiInterface.rateRecalculation(map)
     suspend fun dateCenterReport(map: Map<String, String>) = apiInterface.dateWiseCenterReport(map)
     suspend fun rateMapping(map: Map<String, String>) = apiInterface.rateMapping(map)
+    suspend fun getReportPdf(map: Map<String, String>) = apiInterface.getReportPdf(map)
 
 }

@@ -34,6 +34,20 @@
             android:padding="@dimen/_8sdp" />
 
         <com.app.saraldairy.ui.customviews.TextViewRegular
+            android:id="@+id/tvShiftReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/shift_wise_report"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:drawableEnd="@drawable/ic_arrow"
+            android:textSize="@dimen/_14sdp"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:padding="@dimen/_5sdp" />
+
+        <include layout="@layout/layout_view_line" />
+
+        <com.app.saraldairy.ui.customviews.TextViewRegular
             android:id="@+id/tvCollectionDateWise"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

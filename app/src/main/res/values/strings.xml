@@ -121,7 +121,7 @@
     <string name="add_deduction">Add Deduction</string>
     <string name="advance_deduction">Advance</string>
     <string name="click_to_select">Click To Select</string>
-<!--    <string name="select_effective_date">Select Effective Date</string>-->
+    <!--    <string name="select_effective_date">Select Effective Date</string>-->
     <string name="select_effective_date">Select Rate Chart</string>
     <string name="billing_info">Billing Info</string>
     <string name="edit_details">Edit Details</string>
@@ -527,6 +527,12 @@
     <string name="gallery">Gallery</string>
     <string name="camera">Camera</string>
     <string name="offline_collection_added">Offline Collection Added</string>
+    <string name="from_date">From Date</string>
+    <string name="to_date">To Date</string>
+    <string name="shift_wise_report">Shift Report</string>
+    <string name="generate_report">Generate Report</string>
+    <string name="share_pdf">Share Pdf</string>
+    <string name="download_pdf">Download Pdf</string>
 
 
     <string-array name="app_laungage">

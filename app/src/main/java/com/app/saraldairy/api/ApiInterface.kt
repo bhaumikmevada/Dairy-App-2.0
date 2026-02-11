@@ -43,6 +43,7 @@ import com.app.saraldairy.ui.activities.reports.collections.model.DateCenterRepo
 import com.app.saraldairy.ui.activities.reports.collections.model.DateWiseReportModel
 import com.app.saraldairy.ui.activities.reports.collections.model.DayWiseReportModel
 import com.app.saraldairy.ui.activities.reports.collections.model.FarmerWiseReportModel
+import com.app.saraldairy.ui.activities.reports.collections.model.GetReportURLModel
 import com.app.saraldairy.utils.AppConstants
 import okhttp3.MultipartBody
 import retrofit2.Response
@@ -263,5 +264,8 @@ interface ApiInterface {
 
     @POST(AppConstants.RATE_MAPPING_URL)
     suspend fun rateMapping(@Body map: Map<String, String>) : Response<BaseModel>
+
+    @POST(AppConstants.GET_REPORT_PDF_URL)
+    suspend fun getReportPdf(@Body map: Map<String, String>) : Response<GetReportURLModel>
 
 }

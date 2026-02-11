@@ -102,7 +102,11 @@ class RateChartActivity : BaseActivity() {
         map["EffectiveDate"] = selectedDate
         map["EffectiveShift"] = PreferenceUtils.getString(PREF_SHIFT_TYPE)
         map["CattelType"] = PreferenceUtils.getString(PREF_CATEL_TYPE)
-        map["RateTypeId"] = PreferenceUtils.getString(PREF_RATE_TYPE_DD_ID)
+        if(PreferenceUtils.getString(PREF_RATE_TYPE_DD_ID).isEmpty()){
+            map["RateTypeId"] = "0"
+        }else{
+            map["RateTypeId"] = PreferenceUtils.getString(PREF_RATE_TYPE_DD_ID)
+        }
         rateChartViewModel.getRateChart(this,map)
 
     }

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/white_bg"
+    tools:context=".ui.activities.reports.collections.ShiftReportActivity">
+
+    <include
+        android:id="@+id/layout_toolbar"
+        layout="@layout/custom_toolbar" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:layout_margin="@dimen/_10sdp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layout_toolbar"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="2"
+            android:layout_marginBottom="@dimen/_2sdp"
+            android:orientation="horizontal">
+
+            <com.app.saraldairy.ui.customviews.TextViewBold
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_11sdp"
+                android:layout_height="wrap_content"
+                android:text="@string/from_date" />
+
+            <com.app.saraldairy.ui.customviews.TextViewRegular
+                android:id="@+id/tvDate"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_3sdp"
+                android:gravity="center"
+                android:drawableRight="@drawable/ic_dropdown"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_12sdp" />
+
+        </LinearLayout>
+
+        <include layout="@layout/layout_view_line" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="2"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:orientation="horizontal">
+
+            <com.app.saraldairy.ui.customviews.TextViewBold
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_11sdp"
+                android:layout_height="wrap_content"
+                android:text="@string/to_date" />
+
+            <com.app.saraldairy.ui.customviews.TextViewRegular
+                android:id="@+id/tvToDate"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_3sdp"
+                android:gravity="center"
+                android:drawableRight="@drawable/ic_dropdown"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_12sdp" />
+
+
+
+        </LinearLayout>
+
+        <include layout="@layout/layout_view_line" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="2"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:orientation="horizontal">
+
+            <com.app.saraldairy.ui.customviews.TextViewBold
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_11sdp"
+                android:layout_height="wrap_content"
+                android:text="@string/center" />
+
+            <com.app.saraldairy.ui.customviews.TextViewRegular
+                android:id="@+id/tvCenters"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_3sdp"
+                android:text="All"
+                android:maxLines="2"
+                android:gravity="center"
+                android:drawableRight="@drawable/ic_dropdown"
+                android:textColor="@color/textColor"
+                android:textSize="@dimen/_12sdp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSubmit"
+                style="@style/AppButtonTheme"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/_30sdp"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_10sdp"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:text="@string/generate_report"
+                android:textSize="@dimen/_11sdp"
+                />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnView"
+                style="@style/AppButtonTheme"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/_30sdp"
+                android:gravity="center"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:text="@string/download_pdf"
+                android:visibility="gone"
+                android:textSize="@dimen/_11sdp"
+                />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                style="?android:attr/progressBarStyleLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_centerInParent="true"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:indeterminateTint="@color/primary"
+                android:visibility="gone" />
+
+            <WebView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:visibility="gone"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:id="@+id/webView" />
+
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnShare"
+            style="@style/AppButtonTheme"
+            android:layout_width="@dimen/_150sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:gravity="center"
+            android:layout_gravity="left"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:text="@string/share_pdf"
+            android:visibility="gone"
+            android:textSize="@dimen/_11sdp"
+            />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
